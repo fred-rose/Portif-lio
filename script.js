@@ -1,156 +1,235 @@
-const menuBtn = document.getElementById("menu-btn");
-const menu = document.getElementById("menu");
-const linksMenu = document.querySelectorAll("nav a");
+﻿
+/* Navegacao e acessibilidade funcionam independentemente da camada visual. */
+(() => {
+    "use strict";
 
-menuBtn.addEventListener("click", () => {
-    menu.classList.toggle("ativo");
-
-    if (menu.classList.contains("ativo")) {
-        menuBtn.innerHTML = "✕";
-        menuBtn.setAttribute("aria-label", "Fechar menu");
-    } else {
-        menuBtn.innerHTML = "☰";
-        menuBtn.setAttribute("aria-label", "Abrir menu");
+    function createRuntime() {
+        const root = document.documentElement;
+        const header = document.querySelector("header");
+        const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+        const pointer = matchMedia("(hover: hover) and (pointer: fine)");
+        const effects = new Set();
+        const policies = new Set();
+        const events = new AbortController();
+        let paused = false;
+        try { paused = localStorage.getItem("portfolio-motion") === "paused"; } catch { /* Storage opcional. */ }
+        let frame = 0, last = 0, disposed = false, layoutVersion = 0;
+        const state = {
+            width: innerWidth, height: innerHeight, y: scrollY, pageHeight: 1, headerHeight: 96,
+            motion: !reduced.matches && !paused, fine: pointer.matches,
+            visible: !document.hidden, layoutDirty: true, scrollDirty: true,
+            x: innerWidth / 2, pointerY: innerHeight / 2, pointerActive: false, hoverCard: null,
+            dt: 0, time: 0
+        };
+        function wake() {
+            if (!frame && state.visible && !disposed) frame = requestAnimationFrame(tick);
+        }
+        function tick(now) {
+            frame = 0;
+            if (disposed || !state.visible) return;
+            // Monitores de alta frequencia nao precisam recalcular estilos a cada refresh.
+            const interval = state.fine ? 1000 / 60 : 1000 / 30;
+            if (last && now - last < interval - .5 && !state.layoutDirty && !state.scrollDirty) { wake(); return; }
+            state.dt = Math.min((now - (last || now)) / 1000, .05);
+            last = now;
+            if (state.motion) state.time += state.dt;
+            const version = layoutVersion;
+            // Efeitos adicionados durante um frame serao medidos no proximo.
+            const work = [...effects];
+            // Leituras de layout agrupadas antes de qualquer escrita dos efeitos.
+            if (state.layoutDirty) {
+                state.width = innerWidth; state.height = innerHeight;
+                state.pageHeight = root.scrollHeight;
+                state.y = scrollY;
+                state.headerHeight = header?.offsetHeight || 0;
+            }
+            for (const effect of work) if (effects.has(effect)) effect.measure?.(state);
+            if (state.layoutDirty) root.style.setProperty("--header-height", `${state.headerHeight}px`);
+            let continuous = false;
+            for (const effect of work) if (effects.has(effect)) continuous = Boolean(effect.update?.(state)) || continuous;
+            state.layoutDirty = layoutVersion !== version; state.scrollDirty = false;
+            if (continuous && state.motion) wake();
+            else last = 0;
+        }
+        const listen = (target, event, fn, options = {}) => target?.addEventListener(event, fn, { ...options, signal: events.signal });
+        function invalidate() { layoutVersion++; state.layoutDirty = true; state.scrollDirty = true; wake(); }
+        function syncPolicy() {
+            state.motion = !reduced.matches && !paused;
+            state.fine = pointer.matches;
+            root.classList.toggle("motion-off", !state.motion);
+            if (!state.motion) state.pointerActive = false;
+            for (const fn of policies) fn(state);
+            invalidate();
+        }
+        listen(window, "scroll", () => { state.y = scrollY; state.scrollDirty = true; wake(); }, { passive: true });
+        listen(window, "resize", invalidate, { passive: true });
+        listen(document, "pointermove", event => {
+            if (!state.motion || !state.fine || event.pointerType !== "mouse") return;
+            state.x = event.clientX; state.pointerY = event.clientY; state.pointerActive = true;
+            state.hoverCard = event.target.closest?.("[data-tilt]") || null;
+            wake();
+        }, { passive: true });
+        listen(document, "pointerleave", () => { state.pointerActive = false; state.hoverCard = null; wake(); });
+        listen(document, "visibilitychange", () => {
+            state.visible = !document.hidden;
+            root.classList.toggle("page-hidden", !state.visible);
+            if (!state.visible) { cancelAnimationFrame(frame); frame = 0; last = 0; }
+            syncPolicy();
+        });
+        listen(reduced, "change", syncPolicy);
+        listen(pointer, "change", syncPolicy);
+        const observer = typeof ResizeObserver === "function" ? new ResizeObserver(invalidate) : null;
+        if (document.body) observer?.observe(document.body);
+        if (header) observer?.observe(header);
+        listen(window, "load", invalidate);
+        document.fonts?.ready.then(() => { if (!disposed) invalidate(); });
+        const runtime = {
+            state, wake, invalidate, listen,
+            get disposed() { return disposed; },
+            add(effect) { effects.add(effect); invalidate(); return () => { if (effects.delete(effect)) effect.dispose?.(); }; },
+            onPolicy(fn) { policies.add(fn); fn(state); return () => policies.delete(fn); },
+            isReduced: () => reduced.matches,
+            toggleMotion() {
+                paused = !paused;
+                try { localStorage.setItem("portfolio-motion", paused ? "paused" : "active"); } catch { /* Storage opcional. */ }
+                syncPolicy();
+            },
+            dispose() {
+                if (disposed) return;
+                disposed = true; cancelAnimationFrame(frame); events.abort(); observer?.disconnect();
+                for (const effect of [...effects]) if (effects.delete(effect)) effect.dispose?.();
+                policies.clear();
+            }
+        };
+        listen(window, "pagehide", event => {
+            if (!event.persisted) runtime.dispose();
+            else { state.visible = false; root.classList.add("page-hidden"); cancelAnimationFrame(frame); frame = 0; last = 0; }
+        });
+        listen(window, "pageshow", () => {
+            state.visible = !document.hidden;
+            root.classList.toggle("page-hidden", !state.visible);
+            syncPolicy();
+        });
+        syncPolicy();
+        return runtime;
     }
-});
 
-linksMenu.forEach((link) => {
-    link.addEventListener("click", () => {
-        menu.classList.remove("ativo");
-        menuBtn.innerHTML = "☰";
-        menuBtn.setAttribute("aria-label", "Abrir menu");
-    });
-});
-
-const observer = new IntersectionObserver(
-    (entradas) => {
-        entradas.forEach((entrada) => {
-            if (entrada.isIntersecting) {
-                entrada.target.classList.add("mostrar");
+    function initNavigation(runtime) {
+        const header = document.querySelector("header");
+        const button = document.getElementById("menu-btn");
+        const menu = document.getElementById("menu");
+        const links = [...(menu?.querySelectorAll("a") || [])];
+        const sections = [...document.querySelectorAll("main > section")];
+        const progress = document.getElementById("scroll-progress");
+        const top = document.getElementById("voltar-topo");
+        let offsets = [], current = "", keyboardNavigation = false;
+        function setMenu(open) {
+            if (!menu || !button) return;
+            if (menu.classList.contains("ativo") === open) return;
+            menu.classList.toggle("ativo", open);
+            button.textContent = open ? "✕" : "☰";
+            button.setAttribute("aria-expanded", String(open));
+            button.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu");
+        }
+        runtime.listen(button, "click", () => setMenu(button.getAttribute("aria-expanded") !== "true"));
+        runtime.listen(menu, "click", event => {
+            const link = event.target.closest?.("a");
+            if (!link) return;
+            setMenu(false);
+            const target = document.getElementById(link.hash.slice(1));
+            if (target && document.activeElement === link) {
+                const hadTabindex = target.hasAttribute("tabindex");
+                if (!hadTabindex) target.setAttribute("tabindex", "-1");
+                target.focus({ preventScroll: true });
+                if (!hadTabindex) runtime.listen(target, "blur", () => target.removeAttribute("tabindex"), { once: true });
             }
         });
-    },
-    {
-        threshold: 0.15
-    }
-);
-
-secoes.forEach((secao) => {
-    secao.classList.add("esconder");
-    observer.observe(secao);
-});
-
-window.addEventListener("scroll", () => {
-    const header = document.querySelector("header");
-
-    if (window.scrollY > 50) {
-        header.classList.add("header-scroll");
-    } else {
-        header.classList.remove("header-scroll");
-    }
-});
-// TEXTO DIGITANDO
-
-const textoDigitado = document.getElementById("texto-digitado");
-
-const frases = [
-    "Desenvolvedor em formação",
-    "Estudante de ADS",
-    "Focado em desenvolvimento web",
-    "Apaixonado por tecnologia",
-    "Construindo soluções digitais"
-];
-
-let fraseAtual = 0;
-let letraAtual = 0;
-let apagando = false;
-
-function efeitoDigitacao() {
-    const frase = frases[fraseAtual];
-
-    if (!apagando) {
-        textoDigitado.textContent = frase.substring(0, letraAtual + 1);
-        letraAtual++;
-
-        if (letraAtual === frase.length) {
-            apagando = true;
-            setTimeout(efeitoDigitacao, 1400);
-            return;
-        }
-    } else {
-        textoDigitado.textContent = frase.substring(0, letraAtual - 1);
-        letraAtual--;
-
-        if (letraAtual === 0) {
-            apagando = false;
-            fraseAtual = (fraseAtual + 1) % frases.length;
-        }
+        runtime.listen(document, "click", event => { if (!header?.contains(event.target)) setMenu(false); });
+        runtime.listen(document, "pointerdown", () => { keyboardNavigation = false; }, { passive: true });
+        runtime.listen(document, "keydown", event => {
+            keyboardNavigation = event.key === "Tab";
+            if (event.key === "Escape" && menu?.classList.contains("ativo")) { setMenu(false); button?.focus(); }
+        });
+        runtime.listen(header, "focusout", event => {
+            // WebKit pode desfocar o botao no clique sem indicar um novo alvo.
+            // O clique externo ja fecha o menu; aqui acompanhamos a navegacao por teclado.
+            if ((event.relatedTarget || keyboardNavigation) && !header.contains(event.relatedTarget)) setMenu(false);
+        });
+        runtime.listen(matchMedia("(max-width: 1200px)"), "change", () => setMenu(false));
+        runtime.listen(top, "click", () => {
+            window.scrollTo({ top: 0, behavior: runtime.state.motion ? "smooth" : "auto" });
+            document.getElementById("conteudo")?.focus({ preventScroll: true });
+        });
+        runtime.add({
+            measure(state) {
+                if (state.layoutDirty) offsets = sections.map(section => ({ id: section.id, top: section.getBoundingClientRect().top + state.y }));
+            },
+            update(state) {
+                if (!state.layoutDirty && !state.scrollDirty) return false;
+                const ratio = Math.min(1, Math.max(0, state.y / Math.max(1, state.pageHeight - state.height)));
+                if (progress) progress.style.transform = `scaleX(${ratio})`;
+                header?.classList.toggle("header-scroll", state.y > 50);
+                top?.classList.toggle("aparecer", state.y > 500);
+                const active = offsets.filter(section => section.top <= state.y + state.headerHeight + 80).at(-1)?.id || "inicio";
+                if (active !== current) {
+                    current = active;
+                    links.forEach(link => {
+                        const selected = link.hash === `#${active}`;
+                        link.classList.toggle("ativo-link", selected);
+                        if (selected) link.setAttribute("aria-current", "location");
+                        else link.removeAttribute("aria-current");
+                    });
+                }
+                return false;
+            }
+        });
+        if (header && menu && button) document.documentElement.classList.add("js");
     }
 
-    const velocidade = apagando ? 45 : 85;
-    setTimeout(efeitoDigitacao, velocidade);
-}
-
-efeitoDigitacao();
-
-
-// BARRA DE PROGRESSO + BOTÃO VOLTAR AO TOPO
-
-const scrollProgress = document.getElementById("scroll-progress");
-const voltarTopo = document.getElementById("voltar-topo");
-
-window.addEventListener("scroll", () => {
-    const alturaTotal = document.documentElement.scrollHeight - window.innerHeight;
-    const progresso = (window.scrollY / alturaTotal) * 100;
-
-    scrollProgress.style.width = progresso + "%";
-
-    if (window.scrollY > 500) {
-        voltarTopo.classList.add("aparecer");
-    } else {
-        voltarTopo.classList.remove("aparecer");
+    function initMotionControl(runtime) {
+        const button = document.getElementById("motion-toggle");
+        if (!button) return;
+        button.hidden = false;
+        runtime.listen(button, "click", runtime.toggleMotion);
+        runtime.onPolicy(state => {
+            button.disabled = runtime.isReduced();
+            button.textContent = runtime.isReduced() ? "Movimento reduzido" : state.motion ? "Pausar animações" : "Ativar animações";
+            button.setAttribute("aria-pressed", String(!state.motion));
+        });
     }
-});
 
-voltarTopo.addEventListener("click", () => {
-    window.scrollTo({
-        top: 0,
-        behavior: "smooth"
-    });
-});
+    function initContact(runtime) {
+        const toast = document.getElementById("feedback-toast");
+        let timeout;
+        document.querySelectorAll("[data-copy-email]").forEach(button => { button.hidden = false; });
+        runtime.listen(document, "click", async event => {
+            const button = event.target.closest?.("[data-copy-email]");
+            if (!button) return;
+            event.preventDefault();
+            if (toast) toast.textContent = "";
+            let message = "Copie o e-mail: pato.p.rose@gmail.com";
+            try {
+                if (navigator.clipboard?.writeText) {
+                    await navigator.clipboard.writeText("pato.p.rose@gmail.com");
+                    message = "E-mail copiado para a área de transferência.";
+                }
+            } catch { /* O endereco permanece disponivel para copia manual. */ }
+            if (runtime.disposed || !toast) return;
+            toast.textContent = message;
+            toast.classList.add("is-visible"); clearTimeout(timeout);
+            timeout = setTimeout(() => toast.classList.remove("is-visible"), 4500);
+        });
+        runtime.add({ dispose() { clearTimeout(timeout); } });
+    }
 
-
-// DESTACAR LINK ATIVO DO MENU
-
-const linksNavegacao = document.querySelectorAll("nav a");
-const secoesPagina = document.querySelectorAll("section");
-
-window.addEventListener("scroll", () => {
-    let secaoAtual = "";
-
-    secoesPagina.forEach((secao) => {
-        const topoSecao = secao.offsetTop - 160;
-        const alturaSecao = secao.offsetHeight;
-
-        if (window.scrollY >= topoSecao && window.scrollY < topoSecao + alturaSecao) {
-            secaoAtual = secao.getAttribute("id");
-        }
-    });
-
-    linksNavegacao.forEach((link) => {
-        link.classList.remove("ativo-link");
-
-        if (link.getAttribute("href") === "#" + secaoAtual) {
-            link.classList.add("ativo-link");
-        }
-    });
-});
-function copiarEmail(event) {
-    event.preventDefault();
-
-    const email = "pato.p.rose@gmail.com";
-
-    navigator.clipboard.writeText(email).then(() => {
-        alert("E-mail copiado: " + email);
-    });
-}
+    const runtime = createRuntime();
+    initNavigation(runtime);
+    initMotionControl(runtime);
+    initContact(runtime);
+    import("./scripts/depth-effects.js")
+        .then(({ initExperience }) => { if (!runtime.disposed) initExperience(runtime); })
+        .catch(() => {
+            document.documentElement.classList.add("visual-fallback");
+            document.querySelectorAll(".reveal-pending").forEach(element => element.classList.remove("reveal-pending"));
+        });
+})();

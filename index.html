@@ -8,20 +8,27 @@
 
     <meta name="description" content="Portfólio profissional de Fred Rose, estudante de Análise e Desenvolvimento de Sistemas e desenvolvedor web em formação.">
     <meta name="author" content="Fred Rose">
-    <meta name="keywords" content="Fred Rose, Frederico Frassetto de Almeida Rose, portfólio, desenvolvedor web, HTML, CSS, JavaScript, Python, SQL, ADS, IESB">
+    <meta name="keywords" content="Fred Rose, Frederico Frassetto de Almeida Rose, portfólio, desenvolvedor web, HTML, CSS, JavaScript, Bootstrap, ADS, IESB">
 
     <meta name="theme-color" content="#020617">
 
     <meta property="og:title" content="Fred Rose | Desenvolvedor Web em Formação">
     <meta property="og:description" content="Conheça o portfólio profissional de Fred Rose, estudante de ADS, com foco em desenvolvimento web, sistemas, banco de dados e soluções digitais.">
     <meta property="og:type" content="website">
-    <meta property="og:image" content="assets/imagens/minha-foto.jpeg">
+    <!-- Publicacao: depois de confirmar a URL HTTPS em Settings > Pages, adicionar
+         canonical e og:url com essa URL e og:image com a URL absoluta da foto
+         assets/imagens/minha-foto.jpeg. Incluir a subpasta do repositorio, se houver.
+         Instrucoes completas em docs/qa-final-v1.md. -->
 
     <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="styles/experience.css">
 </head>
 <body>
-    <div class="scroll-progress" id="scroll-progress"></div>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+    <div class="page-atmosphere" aria-hidden="true"><i></i><i></i></div>
+    <div class="cursor-light" aria-hidden="true"></div>
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 
     <header>
     <div class="logo-area">
@@ -29,14 +36,14 @@
         <p>Estudante de Análise e Desenvolvimento de Sistemas</p>
     </div>
 
-    <button class="menu-btn" id="menu-btn" aria-label="Abrir menu">
+    <button class="menu-btn" id="menu-btn" type="button" aria-label="Abrir menu" aria-controls="menu" aria-expanded="false">
         ☰
     </button>
 
-    <nav id="menu">
+    <nav id="menu" aria-label="Navegação principal">
     <a href="#inicio">Início</a>
     <a href="#sobre">Sobre mim</a>
-    <a href="#servicos">O que faço</a>
+    <a href="#servicos">Competências</a>
     <a href="#tecnologias">Tecnologias</a>
     <a href="#curriculo">Currículo</a>
     <a href="#trajetoria">Trajetória</a>
@@ -45,16 +52,16 @@
 </nav>
 </header>
 
-    <main>
+    <main id="conteudo" tabindex="-1">
 
         <section id="inicio" class="hero">
+    <div class="hero-backdrop" aria-hidden="true" data-depth="0.025"></div>
     <div class="hero-conteudo">
         <span class="tag">Disponível para oportunidades</span>
 
-        <h2>Prazer, eu sou o Frederico Frassetto de Almeida Rose</h2>
-        <h3 class="texto-digitado">
-            <span id="texto-digitado"></span><span class="cursor">|</span>
-        </h3>
+        <h2><span class="hero-saudacao">Prazer, eu sou o</span>Fred Rose<span class="hero-ponto">.</span></h2>
+        <p class="hero-nome-completo">Frederico Frassetto de Almeida Rose</p>
+        <h3 class="texto-digitado">Desenvolvedor em formação</h3>
 
         <p>
             Estudante de Análise e Desenvolvimento de Sistemas, construindo minha carreira
@@ -66,12 +73,22 @@
             <a href="#curriculo" class="btn btn-principal">Ver currículo</a>
             <a href="#projetos" class="btn btn-secundario">Meus projetos</a>
         </div>
+        <div class="hero-explorar">
+            <a href="#sobre" class="explore-link"><span aria-hidden="true">↓</span> Conheça minha trajetória</a>
+            <button class="motion-toggle" type="button" id="motion-toggle" aria-pressed="false" hidden>Pausar animações</button>
+        </div>
     </div>
 
-    <div class="hero-foto">
-        <div class="foto-card">
-            <img src="assets/imagens/minha-foto.jpeg" alt="Foto de Fred Rose">
+    <div class="hero-foto hero-visual">
+        <div class="hero-scene" id="hero-scene" aria-hidden="true" data-scene="fallback"></div>
+        <div class="portrait-orbit" aria-hidden="true" data-depth="0.055"><i></i><i></i><i></i></div>
+        <div class="portrait-plane" data-depth="0.09">
+            <div class="foto-card">
+                <img src="assets/imagens/minha-foto.jpeg" alt="Foto de Fred Rose" width="960" height="1280" fetchpriority="high" decoding="async">
+            </div>
         </div>
+        <span class="visual-note visual-note-top" data-depth="0.12" aria-hidden="true"><b>&lt;/&gt;</b> Interfaces &amp; ideias</span>
+        <span class="visual-note visual-note-bottom" data-depth="0.15" aria-hidden="true"><i></i> Construindo o próximo passo</span>
     </div>
 </section>
 
@@ -114,179 +131,100 @@
 </section>
 <section id="servicos">
     <div class="secao-cabecalho">
-        <span class="subtitulo">Minhas áreas de atuação</span>
-        <h2>O que eu faço</h2>
-        <p>
-            Estou desenvolvendo minhas habilidades na área de tecnologia, com foco em criar
-            soluções digitais organizadas, funcionais e úteis para pessoas e empresas.
-        </p>
+        <span class="subtitulo">Dos projetos para a prática</span>
+        <h2>Competências na prática</h2>
+        <p>O que já construí com HTML, CSS e JavaScript, com exemplos disponíveis nos meus repositórios.</p>
     </div>
-
+    <h3 class="group-heading"><span class="status-dot" aria-hidden="true"></span>Competências praticadas</h3>
     <div class="servicos-grid">
         <div class="servico-card">
-            <div class="servico-icone">💻</div>
-            <h3>Desenvolvimento Web</h3>
-            <p>
-                Criação de páginas e interfaces usando HTML, CSS e JavaScript,
-                com foco em organização, responsividade e boa experiência para o usuário.
-            </p>
+            <div class="servico-icone" aria-hidden="true">💻</div>
+            <h3>Estruturar páginas web</h3>
+            <p>HTML semântico, organização de conteúdo, navegação entre páginas, tabelas e campos de formulário no AgroBrasil.</p>
+            <a class="evidencia-link" href="#projeto-agrobrasil">Conhecer o AgroBrasil →</a>
         </div>
-
         <div class="servico-card">
-            <div class="servico-icone">🗄️</div>
-            <h3>Banco de Dados</h3>
-            <p>
-                Modelagem de dados, criação de tabelas, relacionamentos, chaves primárias,
-                chaves estrangeiras e consultas SQL.
-            </p>
+            <div class="servico-icone" aria-hidden="true">🎨</div>
+            <h3>Adaptar layouts às telas</h3>
+            <p>Uso de CSS Grid, Flexbox e media queries no AgroBrasil, além de colunas e menu responsivo do Bootstrap no AgroDrone Tech.</p>
+            <a class="evidencia-link" href="#projeto-agrodrone">Conhecer o AgroDrone Tech →</a>
         </div>
-
         <div class="servico-card">
-            <div class="servico-icone">📋</div>
-            <h3>Levantamento de Requisitos</h3>
-            <p>
-                Análise das necessidades de um sistema, organização de requisitos funcionais,
-                não funcionais e regras de negócio.
-            </p>
+            <div class="servico-icone" aria-hidden="true">⚡</div>
+            <h3>Criar filtros com JavaScript</h3>
+            <p>Lógica de programação aplicada ao filtro de serviços do AgroDrone Tech: leitura do campo, comparação de textos e atualização da interface.</p>
+            <a class="evidencia-link" href="https://github.com/fred-rose/agrodrone-tech/blob/main/js/script.js" target="_blank" rel="noopener noreferrer">Ver a implementação →</a>
         </div>
-
         <div class="servico-card">
-            <div class="servico-icone">⚙️</div>
-            <h3>Lógica de Programação</h3>
-            <p>
-                Desenvolvimento do raciocínio lógico para resolver problemas usando algoritmos,
-                condições, funções, arrays e estruturas de repetição.
-            </p>
+            <div class="servico-icone" aria-hidden="true">🧩</div>
+            <h3>Integrar componentes de interface</h3>
+            <p>Carrosséis, perguntas expansíveis e uma janela de orçamento com Bootstrap, combinados com estilos próprios no AgroDrone Tech.</p>
+            <a class="evidencia-link" href="#projeto-agrodrone">Explorar o projeto →</a>
         </div>
+    </div>
+    <div class="practice-note">
+        <span aria-hidden="true">↳</span>
+        <p><strong>Organização de projetos e GitHub.</strong> Arquivos de estilos, scripts e imagens separados no AgroDrone Tech, com código e histórico de commits disponíveis para consulta.</p>
+    </div>
+    <div class="learning-path" aria-labelledby="estudando-titulo">
+        <div>
+            <span class="learning-label">Atualmente estudando</span>
+            <h3 id="estudando-titulo">Da interface ao que acontece por trás dela.</h3>
+            <p>Aprofundando os fundamentos para conectar páginas, aplicações e dados.</p>
+        </div>
+        <ol class="learning-steps">
+            <li><span aria-hidden="true">01</span><div><h4>Backend com Python e Django</h4><p>Estudo da construção de aplicações no servidor e da organização de projetos web.</p></div></li>
+            <li><span aria-hidden="true">02</span><div><h4>Banco de dados e SQL</h4><p>Estudos com MySQL, SQLite e PostgreSQL — em aprendizado.</p></div></li>
+            <li><span aria-hidden="true">03</span><div><h4>Como a web se conecta</h4><p>Arquitetura cliente-servidor, fundamentos de HTTP/HTTPS e versionamento com Git e GitHub.</p></div></li>
+        </ol>
     </div>
 </section>
 <section id="tecnologias">
     <div class="secao-cabecalho">
-        <span class="subtitulo">Meu conjunto de habilidades</span>
+        <span class="subtitulo">Meu repertório, em evolução</span>
         <h2>Tecnologias e ferramentas</h2>
-        <p>
-            Tecnologias, ferramentas e conceitos que estou estudando e utilizando
-            na construção dos meus projetos acadêmicos, pessoais e profissionais.
-        </p>
+        <p>O que utilizo nos projetos e o que estou estudando para ampliar minha prática em desenvolvimento web.</p>
     </div>
-
-    <div class="tecnologias-container">
-        <div class="tecnologia-card">
-            <div class="tecnologia-topo">
-                <div class="tecnologia-icone">🌐</div>
-                <span class="tecnologia-status">Praticando</span>
+    <div class="stack-legend">
+        <span><i class="status-dot" aria-hidden="true"></i> Tecnologias que utilizo</span>
+        <span><i class="status-dot status-study" aria-hidden="true"></i> Tecnologias e conceitos em estudo</span>
+    </div>
+    <div class="stack-layout">
+        <article class="stack-panel stack-frontend" data-tilt>
+            <div class="stack-title"><span class="stack-code" aria-hidden="true">&lt;/&gt;</span><div><span class="stack-eyebrow">01 / A experiência na tela</span><h3>Frontend</h3></div></div>
+            <p>Estrutura, estilo e comportamento para construir interfaces web.</p>
+            <div class="stack-used">
+                <h4>Tecnologias que utilizo</h4>
+                <div class="stack-tokens"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Bootstrap</span></div>
+                <a class="evidencia-link" href="#projetos">Na prática: AgroDrone Tech e AgroBrasil →</a>
             </div>
-
-            <h3>HTML</h3>
-            <p>
-                Estruturação de páginas web, organização de conteúdo, semântica
-                e criação da base visual dos sites.
-            </p>
-        </div>
-
-        <div class="tecnologia-card">
-            <div class="tecnologia-topo">
-                <div class="tecnologia-icone">🎨</div>
-                <span class="tecnologia-status">Praticando</span>
-            </div>
-
-            <h3>CSS</h3>
-            <p>
-                Estilização de interfaces, responsividade, animações, layouts modernos,
-                cards, botões e identidade visual.
-            </p>
-        </div>
-
-        <div class="tecnologia-card">
-            <div class="tecnologia-topo">
-                <div class="tecnologia-icone">⚡</div>
-                <span class="tecnologia-status">Estudando</span>
-            </div>
-
-            <h3>JavaScript</h3>
-            <p>
-                Interatividade em páginas web, manipulação de elementos, eventos,
-                menus, animações e lógica aplicada ao navegador.
-            </p>
-        </div>
-
-        <div class="tecnologia-card">
-            <div class="tecnologia-topo">
-                <div class="tecnologia-icone">🐍</div>
-                <span class="tecnologia-status">Estudando</span>
-            </div>
-
-            <h3>Python</h3>
-            <p>
-                Linguagem de programação utilizada para lógica, automação, desenvolvimento
-                de soluções, manipulação de dados e criação de sistemas.
-            </p>
-        </div>
-
-        <div class="tecnologia-card">
-            <div class="tecnologia-topo">
-                <div class="tecnologia-icone">🗄️</div>
-                <span class="tecnologia-status">Estudando</span>
-            </div>
-
-            <h3>SQL</h3>
-            <p>
-                Criação de consultas, organização de dados, tabelas, relacionamentos
-                e fundamentos de banco de dados.
-            </p>
-        </div>
-
-        <div class="tecnologia-card">
-            <div class="tecnologia-topo">
-                <div class="tecnologia-icone">🧠</div>
-                <span class="tecnologia-status">Base essencial</span>
-            </div>
-
-            <h3>Lógica de Programação</h3>
-            <p>
-                Resolução de problemas usando algoritmos, variáveis, condições,
-                repetições, funções e raciocínio lógico.
-            </p>
-        </div>
-
-        <div class="tecnologia-card">
-            <div class="tecnologia-topo">
-                <div class="tecnologia-icone">💻</div>
-                <span class="tecnologia-status">Ferramenta</span>
-            </div>
-
-            <h3>VS Code</h3>
-            <p>
-                Ambiente principal de desenvolvimento para escrever, organizar
-                e testar códigos dos meus projetos.
-            </p>
-        </div>
-
-        <div class="tecnologia-card">
-            <div class="tecnologia-topo">
-                <div class="tecnologia-icone">🐙</div>
-                <span class="tecnologia-status">Portfólio</span>
-            </div>
-
-            <h3>GitHub</h3>
-            <p>
-                Plataforma usada para organizar repositórios, versionar projetos
-                e apresentar minha evolução como desenvolvedor.
-            </p>
-        </div>
-
-        <div class="tecnologia-card">
-            <div class="tecnologia-topo">
-                <div class="tecnologia-icone">📋</div>
-                <span class="tecnologia-status">Análise</span>
-            </div>
-
-            <h3>Requisitos</h3>
-            <p>
-                Levantamento e organização das necessidades de um sistema,
-                incluindo requisitos funcionais, não funcionais e regras de negócio.
-            </p>
-        </div>
+            <div class="stack-study-line"><span class="learning-label">Em estudo</span><p>TypeScript <span aria-hidden="true">/</span> Vite</p></div>
+        </article>
+        <article class="stack-panel stack-tools" data-tilt>
+            <div class="stack-title"><span class="stack-code" aria-hidden="true">{ }</span><div><span class="stack-eyebrow">02 / O processo</span><h3>Ferramentas</h3></div></div>
+            <dl class="tool-list">
+                <div><dt>GitHub</dt><dd>Publicação dos projetos e consulta ao histórico de commits.</dd></div>
+                <div><dt>Git <span class="inline-study">Estudando</span></dt><dd>Fundamentos de versionamento e organização das alterações.</dd></div>
+                <div><dt>VS Code</dt><dd>Ferramenta do meu ambiente de estudo e desenvolvimento.</dd></div>
+            </dl>
+        </article>
+        <article class="stack-panel stack-backend" data-tilt>
+            <div class="stack-title"><span class="stack-code" aria-hidden="true">→_</span><div><span class="stack-eyebrow">03 / Além da interface</span><h3>Backend</h3></div></div>
+            <span class="learning-label">Em aprendizado</span>
+            <div class="stack-tokens stack-tokens-study"><span>Python</span><span>Django</span></div>
+            <p>Estudando a construção de aplicações no servidor e sua relação com a interface.</p>
+        </article>
+        <article class="stack-panel stack-database" data-tilt>
+            <div class="stack-title"><span class="stack-code" aria-hidden="true">[::]</span><div><span class="stack-eyebrow">04 / A informação</span><h3>Banco de dados</h3></div></div>
+            <div class="database-focus"><h4>PostgreSQL</h4><span class="learning-label">Estudando</span></div>
+            <p>Ampliando os estudos de banco de dados e SQL.</p>
+            <div class="stack-study-line"><span class="learning-label">Também em estudo</span><p>MySQL <span aria-hidden="true">/</span> SQLite</p></div>
+        </article>
+        <article class="stack-panel stack-concepts">
+            <div><span class="stack-eyebrow">05 / Os fundamentos</span><h3>Conceitos em estudo</h3></div>
+            <p>Desenvolvimento Web <span aria-hidden="true">·</span> Cliente-Servidor <span aria-hidden="true">·</span> HTTP/HTTPS <span aria-hidden="true">·</span> Banco de Dados <span aria-hidden="true">·</span> SQL</p>
+            <a class="evidencia-link" href="https://github.com/fred-rose" target="_blank" rel="noopener noreferrer">Acompanhe no GitHub →</a>
+        </article>
     </div>
 </section>
         <section id="curriculo">
@@ -331,18 +269,19 @@
 
         <div class="curriculo-lateral">
             <div class="curriculo-box">
-                <h3>Habilidades Técnicas</h3>
-
+                <h3>Tecnologias utilizadas</h3>
                 <div class="skills">
                     <span>HTML</span>
                     <span>CSS</span>
                     <span>JavaScript</span>
-                    <span>Python</span>
-                    <span>SQL</span>
-                    <span>Banco de Dados</span>
-                    <span>Lógica de Programação</span>
-                    <span>Levantamento de Requisitos</span>
-                    <span>Desenvolvimento Web</span>
+                    <span>Bootstrap</span>
+                    <span>GitHub</span>
+                </div>
+                <a class="evidencia-link" href="#projetos">Conhecer os projetos →</a>
+                <div class="resume-study">
+                    <span class="learning-label">Atualmente estudando</span>
+                    <p>Python, Django, TypeScript, Vite, Git e fundamentos de backend e SQL. MySQL, SQLite e PostgreSQL em aprendizado.</p>
+                    <a class="evidencia-link" href="#tecnologias">Explorar tecnologias e estudos →</a>
                 </div>
             </div>
 
@@ -412,8 +351,8 @@
                 <span class="timeline-ano">2026</span>
                 <h3>Estudos em desenvolvimento web</h3>
                 <p>
-                    Desenvolvimento de conhecimentos em HTML, CSS, JavaScript, lógica de
-                    programação, SQL, modelagem de dados e levantamento de requisitos.
+                    Prática em HTML, CSS e JavaScript por meio de páginas informativas,
+                    layouts responsivos e interações com componentes Bootstrap.
                 </p>
             </div>
             <div class="timeline-ponto"></div>
@@ -446,106 +385,78 @@
 </section>
         <section id="projetos">
     <div class="secao-cabecalho">
-        <span class="subtitulo">Meus trabalhos</span>
+        <span class="subtitulo">Código aberto para conhecer meu trabalho</span>
         <h2>Projetos</h2>
-        <p>
-            Aqui estarão alguns dos projetos que desenvolvi durante meus estudos,
-            práticas acadêmicas e evolução profissional na área de tecnologia.
-        </p>
+        <p>Do conteúdo estruturado em HTML às interações com JavaScript: dois projetos que mostram minha prática em desenvolvimento de interfaces.</p>
     </div>
-
     <div class="projetos-grid">
-        <article class="projeto-card destaque">
-            <div class="projeto-imagem">
-                <span>Portfolio</span>
+        <article data-tilt class="projeto-card destaque" id="projeto-agrodrone">
+            <div class="projeto-imagem projeto-preview">
+                <img src="assets/projetos/agrodrone-tech.jpg" alt="Página inicial do AgroDrone Tech, com menu verde e banner sobre drones agrícolas." width="1280" height="800" loading="lazy" decoding="async">
+                <span>Projeto em destaque</span>
             </div>
-
             <div class="projeto-conteudo">
                 <div class="projeto-topo">
-                    <span class="projeto-status">Em desenvolvimento</span>
+                    <span class="projeto-status">Protótipo de interface</span>
+                    <span class="projeto-tipo">Web · Acadêmico</span>
+                </div>
+                <h3>AgroDrone Tech</h3>
+                <p>Trabalho de Projeto de Interface que apresenta serviços de drones agrícolas para uma empresa fictícia. Reúne páginas de início, serviços, equipe, apresentação e contato.</p>
+                <dl class="projeto-detalhes">
+                    <div>
+                        <dt>O que foi construído</dt>
+                        <dd>Filtro de serviços por texto, carrosséis, perguntas expansíveis e uma janela com formulário de orçamento.</dd>
+                    </div>
+                    <div>
+                        <dt>Prática demonstrada</dt>
+                        <dd>Integração de HTML, CSS próprio, componentes Bootstrap e manipulação do DOM com JavaScript.</dd>
+                    </div>
+                    <div>
+                        <dt>Escopo da versão</dt>
+                        <dd>Protótipo de front-end. Os formulários demonstram a interface; o envio de dados não está implementado.</dd>
+                    </div>
+                </dl>
+                <div class="projeto-techs">
+                    <span>HTML</span><span>CSS</span><span>JavaScript</span><span>Bootstrap</span>
+                </div>
+                <div class="projeto-botoes">
+                    <a href="https://github.com/fred-rose/agrodrone-tech" target="_blank" rel="noopener noreferrer" class="btn-projeto principal" aria-label="Ver código do AgroDrone Tech">Ver código</a>
+                    <a href="assets/projetos/agrodrone-tech.jpg" target="_blank" rel="noopener noreferrer" class="btn-projeto secundario" aria-label="Abrir prévia do AgroDrone Tech">Abrir prévia</a>
+                </div>
+            </div>
+        </article>
+        <article data-tilt class="projeto-card" id="projeto-agrobrasil">
+            <div class="projeto-imagem projeto-preview">
+                <img src="assets/projetos/agrobrasil.jpg" alt="Página inicial do AgroBrasil, com o título O Poder do Agronegócio e navegação entre as páginas." width="1280" height="800" loading="lazy" decoding="async">
+                <span>HTML e CSS na prática</span>
+            </div>
+            <div class="projeto-conteudo">
+                <div class="projeto-topo">
+                    <span class="projeto-status">Interface estática</span>
                     <span class="projeto-tipo">Web</span>
                 </div>
-
-                <h3>Site Portfólio Profissional</h3>
-
-                <p>
-                    Projeto pessoal criado para apresentar minha carreira, currículo,
-                    habilidades, trajetória e projetos profissionais usando HTML, CSS e JavaScript.
-                </p>
-
+                <h3>AgroBrasil</h3>
+                <p>Site informativo sobre agronegócio, com quatro páginas: início, galeria e mídia, dados e tabelas, e contato.</p>
+                <dl class="projeto-detalhes">
+                    <div>
+                        <dt>O que foi construído</dt>
+                        <dd>Navegação entre páginas, galeria com imagens, vídeo incorporado, tabelas HTML e formulário com diferentes tipos de campo.</dd>
+                    </div>
+                    <div>
+                        <dt>Prática demonstrada</dt>
+                        <dd>Estruturação de conteúdo e estilização com CSS compartilhado, Grid, Flexbox e ajustes por largura de tela.</dd>
+                    </div>
+                    <div>
+                        <dt>Escopo da versão</dt>
+                        <dd>Páginas estáticas: as tabelas são conteúdo HTML e o formulário não possui processamento no servidor.</dd>
+                    </div>
+                </dl>
                 <div class="projeto-techs">
-                    <span>HTML</span>
-                    <span>CSS</span>
-                    <span>JavaScript</span>
+                    <span>HTML</span><span>CSS</span>
                 </div>
-
                 <div class="projeto-botoes">
-                    <a href="#inicio" class="btn-projeto principal">Ver projeto</a>
-                    <a href="https://github.com/fred-rose" target="_blank" rel="noopener noreferrer" class="btn-projeto secundario">
-                        Ver código
-                    </a>
-                </div>
-            </div>
-        </article>
-
-        <article class="projeto-card">
-            <div class="projeto-imagem placeholder">
-                <span>Em breve</span>
-            </div>
-
-            <div class="projeto-conteudo">
-                <div class="projeto-topo">
-                    <span class="projeto-status">Planejado</span>
-                    <span class="projeto-tipo">Sistema</span>
-                </div>
-
-                <h3>Projeto Acadêmico</h3>
-
-                <p>
-                    Espaço reservado para projetos desenvolvidos durante a graduação,
-                    envolvendo lógica de programação, banco de dados, requisitos e sistemas.
-                </p>
-
-                <div class="projeto-techs">
-                    <span>Python</span>
-                    <span>SQL</span>
-                    <span>Lógica</span>
-                </div>
-
-                <div class="projeto-botoes">
-                    <a href="#" class="btn-projeto principal desativado">Em breve</a>
-                    <a href="#" class="btn-projeto secundario desativado">Código em breve</a>
-                </div>
-            </div>
-        </article>
-
-        <article class="projeto-card">
-            <div class="projeto-imagem placeholder">
-                <span>Em breve</span>
-            </div>
-
-            <div class="projeto-conteudo">
-                <div class="projeto-topo">
-                    <span class="projeto-status">Planejado</span>
-                    <span class="projeto-tipo">Banco de dados</span>
-                </div>
-
-                <h3>Modelagem de Banco de Dados</h3>
-
-                <p>
-                    Espaço reservado para projetos de modelagem, criação de tabelas,
-                    relacionamentos, consultas SQL e organização de dados.
-                </p>
-
-                <div class="projeto-techs">
-                    <span>SQL</span>
-                    <span>Banco de Dados</span>
-                    <span>Modelagem</span>
-                </div>
-
-                <div class="projeto-botoes">
-                    <a href="#" class="btn-projeto principal desativado">Em breve</a>
-                    <a href="#" class="btn-projeto secundario desativado">Código em breve</a>
+                    <a href="https://github.com/fred-rose/projeto-interface-agro" target="_blank" rel="noopener noreferrer" class="btn-projeto principal" aria-label="Ver código do AgroBrasil">Ver código</a>
+                    <a href="assets/projetos/agrobrasil.jpg" target="_blank" rel="noopener noreferrer" class="btn-projeto secundario" aria-label="Abrir prévia do AgroBrasil">Abrir prévia</a>
                 </div>
             </div>
         </article>
@@ -564,38 +475,38 @@
 
     <div class="contato-container">
         <div class="contato-card">
-            <div class="contato-icone">✉️</div>
+            <div class="contato-icone" aria-hidden="true">✉️</div>
             <h3>E-mail</h3>
             <p>pato.p.rose@gmail.com</p>
-            <a href="#" class="contato-link" onclick="copiarEmail(event)">
+            <button type="button" class="contato-link" data-copy-email hidden>
                 Copiar e-mail
-            </a>
+            </button>
         </div>
 
         <div class="contato-card">
-            <div class="contato-icone">💻</div>
+            <div class="contato-icone" aria-hidden="true">💻</div>
             <h3>GitHub</h3>
             <p>github.com/fred-rose</p>
-            <a href="https://github.com/fred-rose" target="_blank" class="contato-link">
+            <a href="https://github.com/fred-rose" target="_blank" rel="noopener noreferrer" class="contato-link">
                 Ver GitHub
             </a>
         </div>
 
         <div class="contato-card">
-            <div class="contato-icone">💬</div>
+            <div class="contato-icone" aria-hidden="true">💬</div>
             <h3>WhatsApp</h3>
             <p>Disponível para contato profissional</p>
-            <a href="https://wa.me/5561999647075" target="_blank" class="contato-link">
+            <a href="https://wa.me/5561999647075" target="_blank" rel="noopener noreferrer" class="contato-link">
                 Chamar no WhatsApp
             </a>
         </div>
 
         <div class="contato-card">
-            <div class="contato-icone">🔗</div>
+            <div class="contato-icone" aria-hidden="true">🔗</div>
             <h3>LinkedIn</h3>
-            <p>Em breve</p>
-            <a href="#" class="contato-link desativado">
-                Perfil em criação
+            <p>Disponível para oportunidades profissionais</p>
+            <a href="https://www.linkedin.com/in/fred-rose-a3b5451b2/" target="_blank" rel="noopener noreferrer" class="contato-link">
+                Ver LinkedIn
             </a>
         </div>
     </div>
@@ -615,7 +526,7 @@
             </p>
 
             <div class="footer-social">
-                <a href="#" onclick="copiarEmail(event)">E-mail</a>
+                <button type="button" data-copy-email aria-label="Copiar e-mail" hidden>E-mail</button>
                 <a href="https://github.com/fred-rose" target="_blank" rel="noopener noreferrer">GitHub</a>
                 <a href="https://wa.me/5561999647075" target="_blank" rel="noopener noreferrer">WhatsApp</a>
             </div>
@@ -626,7 +537,7 @@
 
             <a href="#inicio">Início</a>
             <a href="#sobre">Sobre mim</a>
-            <a href="#servicos">O que faço</a>
+            <a href="#servicos">Competências</a>
             <a href="#tecnologias">Tecnologias</a>
             <a href="#projetos">Projetos</a>
         </div>
@@ -647,7 +558,7 @@
             <p>Brasília - DF</p>
             <p>pato.p.rose@gmail.com</p>
             <p>GitHub: @fred-rose</p>
-            <p>LinkedIn: em breve</p>
+            <p>LinkedIn: @fred-rose</p>
         </div>
     </div>
 
@@ -660,9 +571,10 @@
     </div>
 </footer>
 
-    <button class="voltar-topo" id="voltar-topo" aria-label="Voltar ao topo">
+    <button type="button" class="voltar-topo" id="voltar-topo" aria-label="Voltar ao topo">
     ↑
 </button>
-<script src="script.js"></script>
+<div class="feedback-toast" id="feedback-toast" role="status" aria-live="polite" aria-atomic="true"></div>
+<script src="script.js" defer></script>
 </body>
 </html>
