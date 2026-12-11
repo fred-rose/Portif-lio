@@ -1,5 +1,7 @@
 # Fred Rose — Portfólio
 
+Site: https://portiflio-gold.vercel.app/
+
 Portfólio de Fred Rose, estudante de Análise e Desenvolvimento de Sistemas no IESB, em busca de estágio em TI.
 
 O site apresenta os projetos que desenvolvi sozinho, as tecnologias que uso em cada um, formação, currículo em PDF e contatos.
