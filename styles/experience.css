@@ -376,3 +376,5 @@ html.motion-off, .motion-off *, .motion-off *::before, .motion-off *::after {
     .projeto-codigo pre { font-size: 12px; }
 }
 .projeto-card.destaque .projeto-preview img { object-position: left top; }
+.contato-icone { color: var(--azul); }
+.contato-icone svg { display: block; }

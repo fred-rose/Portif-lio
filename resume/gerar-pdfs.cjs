@@ -63,7 +63,7 @@ const outputs = [
             const pageCount = (pdf.match(/\/Type \/Page\b/g) || []).length;
             assert.equal(pageCount, 1, `${output.name}: o PDF gerou ${pageCount} páginas`);
             const linkCount = (pdf.match(/\/Subtype \/Link/g) || []).length;
-            assert.ok(linkCount >= 7, `${output.name}: links clicáveis ausentes`);
+            assert.ok(linkCount >= 8, `${output.name}: links clicáveis ausentes`);
             const screenshot = path.join(__dirname, `.preview-${output.name}.png`);
             await page.screenshot({ path: screenshot, fullPage: true });
             console.log(`${output.name}: ${destination} (${fs.statSync(destination).size} bytes)`);
