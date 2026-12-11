@@ -344,3 +344,35 @@ html.motion-off, .motion-off *, .motion-off *::before, .motion-off *::after {
     :is(.btn-principal, .btn-projeto, .contato-link)::before,
     .footer-social :is(a, button)::before { content: none; }
 }
+
+/* Projetos — revisão de dezembro de 2026: destaque horizontal, grade 2x2 e fundamentos. */
+.projetos-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; }
+.projeto-card.destaque { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
+.projeto-card.destaque .projeto-preview { border-radius: 27px 0 0 27px; aspect-ratio: auto; min-height: 100%; border-bottom: 0; border-right: 1px solid var(--borda); }
+.projeto-card:not(.destaque) .projeto-detalhes { gap: 12px; margin-bottom: 20px; }
+.projeto-codigo { place-items: center start; padding: 26px 30px; background: radial-gradient(circle at top right, rgba(139, 92, 246, .18), transparent 50%), #030a1c; }
+.projeto-codigo pre { margin: 0; font: 500 14px/1.75 ui-monospace, "Cascadia Code", Consolas, monospace; color: #cbd5e1; white-space: pre-wrap; }
+.projeto-codigo b { color: #38bdf8; font-weight: 700; }
+.projeto-codigo i { color: #64748b; font-style: normal; }
+.projeto-codigo em { color: #86efac; font-style: normal; font-weight: 700; }
+.projeto-codigo em.erro { color: #fca5a5; }
+.fundamentos { margin-top: 56px; }
+.fundamentos-lista { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 18px; }
+.fundamentos-lista a { display: grid; gap: 6px; padding: 20px 22px; border-radius: 18px; border: 1px solid var(--borda); background: rgba(15, 23, 42, .55); text-decoration: none; transition: border-color .3s ease, transform .3s ease; }
+.fundamentos-lista a:hover, .fundamentos-lista a:focus-visible { border-color: rgba(56, 189, 248, .45); transform: translateY(-2px); }
+.fundamentos-lista strong { color: var(--texto-principal); font-size: 16px; }
+.fundamentos-lista strong::after { content: " ↗"; color: var(--azul); }
+.fundamentos-lista span { color: var(--texto-secundario); font-size: 14px; line-height: 1.6; }
+.sobre-card .evidencia-link { margin-top: 8px; }
+@media (max-width: 980px) {
+    .projeto-card.destaque { grid-template-columns: minmax(0, 1fr); }
+    .projeto-card.destaque .projeto-preview { border-radius: 27px 27px 0 0; aspect-ratio: 16 / 10; border-right: 0; border-bottom: 1px solid var(--borda); }
+}
+@media (max-width: 850px) {
+    .projetos-grid, .fundamentos-lista { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 650px) {
+    .projeto-codigo { padding: 20px; }
+    .projeto-codigo pre { font-size: 12px; }
+}
+.projeto-card.destaque .projeto-preview img { object-position: left top; }

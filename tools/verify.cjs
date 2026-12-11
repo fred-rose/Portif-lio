@@ -117,9 +117,9 @@ async function instrument(page) {
         await page.locator('#motion-toggle').click();
         await page.waitForSelector('#hero-scene[data-scene="ready"] canvas');
 
-        await page.locator('#projeto-agrodrone').scrollIntoViewIfNeeded();
+        await page.locator('#projeto-vertice').scrollIntoViewIfNeeded();
         await page.waitForTimeout(900);
-        const card = page.locator('#projeto-agrodrone');
+        const card = page.locator('#projeto-vertice');
         const box = await card.boundingBox();
         await page.mouse.move(box.x + box.width * .7, Math.max(120, box.y + box.height * .35));
         await page.waitForTimeout(500);
@@ -201,7 +201,7 @@ async function instrument(page) {
         console.log('Without JS / without WebGL: PASS');
 
         const links = await page.locator('.projeto-botoes a[href^="https://github.com/"]').evaluateAll(elements => elements.map(element => element.href));
-        assert.deepEqual(links, ['https://github.com/fred-rose/agrodrone-tech', 'https://github.com/fred-rose/projeto-interface-agro']);
+        assert.deepEqual(links, ['https://github.com/fred-rose/vertice-finance', 'https://github.com/fred-rose/vitrine-marketplace', 'https://github.com/fred-rose/iesb-biblioteca-django', 'https://github.com/fred-rose/Projeto-pratico-iesb-3', 'https://github.com/fred-rose/projeto-loja-doces']);
         await require('./verify-final.cjs')(browser, url, watch);
         assert.deepEqual(badRequests, [], 'No missing resources');
         assert.deepEqual(externalRequests, [], 'Everything loads locally');

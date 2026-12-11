@@ -87,7 +87,7 @@ h1 {
 }
 
 .full-name { margin-bottom: 2.7mm; color: #c6d5e2; font-size: 8.8pt; }
-.role { margin: 0; color: #fff; font-size: 11pt; font-weight: 600; white-space: nowrap; }
+.role { margin: 0; color: #fff; font-size: 11pt; font-weight: 600; white-space: normal; text-wrap: balance; }
 .role span { color: var(--cyan); padding: 0 .6mm; }
 
 .contact {

@@ -44,10 +44,10 @@ const outputs = [
             }));
             assert.equal(metrics.overflow, false, `${output.name}: overflow horizontal`);
             assert.deepEqual(errors, [], `${output.name}: erro no documento`);
-            for (const required of ['Fred Rose', 'AgroDrone Tech', 'AgroBrasil', 'Portfólio Profissional', 'Desenvolvedor Web em formação']) {
+            for (const required of ['Fred Rose', 'Vértice Finance', 'Sistema de Biblioteca', 'API REST de Tarefas', 'Estágio em TI']) {
                 assert.ok(metrics.text.includes(required), `${output.name}: conteúdo ausente: ${required}`);
             }
-            for (const forbidden of ['Desenvolvedor Full Stack Júnior', 'Portfólio — Em desenvolvimento']) {
+            for (const forbidden of ['Desenvolvedor Full Stack Júnior', 'Portfólio — Em desenvolvimento', 'Entregador', 'Delivery Driver']) {
                 assert.ok(!metrics.text.includes(forbidden), `${output.name}: conteúdo antigo: ${forbidden}`);
             }
             const destination = path.join(root, 'assets', 'documentos', output.file);

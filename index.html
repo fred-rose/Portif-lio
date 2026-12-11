@@ -4,16 +4,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Fred Rose | Desenvolvedor Web em Formação</title>
+    <title>Fred Rose | Estágio em desenvolvimento de sistemas</title>
 
-    <meta name="description" content="Portfólio profissional de Fred Rose, estudante de Análise e Desenvolvimento de Sistemas e desenvolvedor web em formação.">
+    <meta name="description" content="Portfólio de Fred Rose, estudante de ADS no IESB. Projetos com React, TypeScript, Python, Django e testes automatizados.">
     <meta name="author" content="Fred Rose">
-    <meta name="keywords" content="Fred Rose, Frederico Frassetto de Almeida Rose, portfólio, desenvolvedor web, HTML, CSS, JavaScript, Bootstrap, ADS, IESB">
+    <meta name="keywords" content="Fred Rose, Frederico Frassetto de Almeida Rose, portfólio, estágio, React, TypeScript, Python, Django, ADS, IESB">
 
     <meta name="theme-color" content="#020617">
 
-    <meta property="og:title" content="Fred Rose | Desenvolvedor Web em Formação">
-    <meta property="og:description" content="Conheça o portfólio profissional de Fred Rose, estudante de ADS, com foco em desenvolvimento web, sistemas, banco de dados e soluções digitais.">
+    <meta property="og:title" content="Fred Rose | Estágio em desenvolvimento de sistemas">
+    <meta property="og:description" content="Projetos de Fred Rose, estudante de ADS no IESB: aplicações com React, TypeScript, Python, Django, dados e testes automatizados.">
     <meta property="og:type" content="website">
     <!-- Publicacao: depois de confirmar a URL HTTPS em Settings > Pages, adicionar
          canonical e og:url com essa URL e og:image com a URL absoluta da foto
@@ -33,7 +33,7 @@
     <header>
     <div class="logo-area">
         <h1>Fred Rose</h1>
-        <p>Estudante de Análise e Desenvolvimento de Sistemas</p>
+        <p>Estudante de ADS · IESB</p>
     </div>
 
     <button class="menu-btn" id="menu-btn" type="button" aria-label="Abrir menu" aria-controls="menu" aria-expanded="false">
@@ -42,12 +42,9 @@
 
     <nav id="menu" aria-label="Navegação principal">
     <a href="#inicio">Início</a>
-    <a href="#sobre">Sobre mim</a>
-    <a href="#servicos">Competências</a>
-    <a href="#tecnologias">Tecnologias</a>
-    <a href="#curriculo">Currículo</a>
-    <a href="#trajetoria">Trajetória</a>
     <a href="#projetos">Projetos</a>
+    <a href="#sobre">Sobre mim</a>
+    <a href="#tecnologias">Tecnologias</a>
     <a href="#contato">Contato</a>
 </nav>
 </header>
@@ -57,24 +54,24 @@
         <section id="inicio" class="hero">
     <div class="hero-backdrop" aria-hidden="true" data-depth="0.025"></div>
     <div class="hero-conteudo">
-        <span class="tag">Disponível para oportunidades</span>
+        <span class="tag">Disponível para estágio</span>
 
         <h2><span class="hero-saudacao">Prazer, eu sou o</span>Fred Rose<span class="hero-ponto">.</span></h2>
         <p class="hero-nome-completo">Frederico Frassetto de Almeida Rose</p>
-        <h3 class="texto-digitado">Desenvolvedor em formação</h3>
+        <h3 class="texto-digitado">Desenvolvimento de sistemas e qualidade de software</h3>
 
         <p>
-            Estudante de Análise e Desenvolvimento de Sistemas, construindo minha carreira
-            na área de tecnologia com foco em desenvolvimento web, sistemas, banco de dados
-            e soluções digitais.
+            Estudante de Análise e Desenvolvimento de Sistemas no IESB. Construo aplicações web
+            com React, TypeScript, Python e Django, cuidando de regras de negócio, dados e
+            testes automatizados.
         </p>
 
         <div class="botoes-hero">
-            <a href="#curriculo" class="btn btn-principal">Ver currículo</a>
-            <a href="#projetos" class="btn btn-secundario">Meus projetos</a>
+            <a href="#projetos" class="btn btn-principal">Ver projetos</a>
+            <a href="./assets/documentos/curriculo-fred-rose.pdf" class="btn btn-secundario" download="curriculo-fred-rose.pdf">Baixar currículo</a>
         </div>
         <div class="hero-explorar">
-            <a href="#sobre" class="explore-link"><span aria-hidden="true">↓</span> Conheça minha trajetória</a>
+            <a href="#projetos" class="explore-link"><span aria-hidden="true">↓</span> Conheça meus projetos</a>
             <button class="motion-toggle" type="button" id="motion-toggle" aria-pressed="false" hidden>Pausar animações</button>
         </div>
     </div>
@@ -87,8 +84,195 @@
                 <img src="assets/imagens/minha-foto.jpeg" alt="Foto de Fred Rose" width="960" height="1280" fetchpriority="high" decoding="async">
             </div>
         </div>
-        <span class="visual-note visual-note-top" data-depth="0.12" aria-hidden="true"><b>&lt;/&gt;</b> Interfaces &amp; ideias</span>
-        <span class="visual-note visual-note-bottom" data-depth="0.15" aria-hidden="true"><i></i> Construindo o próximo passo</span>
+        <span class="visual-note visual-note-top" data-depth="0.12" aria-hidden="true"><b>&lt;/&gt;</b> React · Django · Testes</span>
+        <span class="visual-note visual-note-bottom" data-depth="0.15" aria-hidden="true"><i></i> Brasília — DF · Remoto</span>
+    </div>
+</section>
+
+        <section id="projetos">
+    <div class="secao-cabecalho">
+        <span class="subtitulo">Código aberto no GitHub</span>
+        <h2>Projetos</h2>
+        <p>Aplicações que desenvolvi sozinho, do front-end ao banco de dados. Cada projeto informa o que foi construído e os limites da versão atual.</p>
+    </div>
+
+    <div class="projetos-grid">
+        <article data-tilt class="projeto-card destaque" id="projeto-vertice">
+            <div class="projeto-imagem projeto-preview">
+                <img src="assets/projetos/vertice-finance.jpg" alt="Tela de visão geral do Vértice Finance, com saldo, receitas, despesas e gráfico de tendência." width="1280" height="800" loading="lazy" decoding="async">
+                <span>Projeto em destaque</span>
+            </div>
+            <div class="projeto-conteudo">
+                <div class="projeto-topo">
+                    <span class="projeto-status">Projeto pessoal · Individual</span>
+                    <span class="projeto-tipo">Front-end · Dados</span>
+                </div>
+                <h3>Vértice Finance</h3>
+                <p>Aplicação de finanças pessoais com dashboards interativos, análise de receitas e despesas, orçamentos, metas e projeções.</p>
+                <dl class="projeto-detalhes">
+                    <div>
+                        <dt>O que foi construído</dt>
+                        <dd>Importação de CSV/XLSX com mapeamento de colunas, validação e tratamento de duplicidade; exportação CSV/JSON; persistência em IndexedDB e sincronização entre abas.</dd>
+                    </div>
+                    <div>
+                        <dt>Decisões técnicas</dt>
+                        <dd>Cálculos financeiros em centavos inteiros para evitar erros de arredondamento. 679 testes unitários e 9 E2E aprovados na validação com Vitest e Playwright.</dd>
+                    </div>
+                    <div>
+                        <dt>Escopo da versão</dt>
+                        <dd>Dados ficam no navegador: sem backend, login ou integração bancária.</dd>
+                    </div>
+                </dl>
+                <div class="projeto-techs">
+                    <span>React</span><span>TypeScript</span><span>Vite</span><span>Tailwind CSS</span><span>Vitest</span><span>Playwright</span>
+                </div>
+                <div class="projeto-botoes">
+                    <a href="https://vertice-finance-sigma.vercel.app" target="_blank" rel="noopener noreferrer" class="btn-projeto principal" aria-label="Abrir demonstração do Vértice Finance">Ver demonstração</a>
+                    <a href="https://github.com/fred-rose/vertice-finance" target="_blank" rel="noopener noreferrer" class="btn-projeto secundario" aria-label="Ver código do Vértice Finance">Ver código</a>
+                </div>
+            </div>
+        </article>
+
+        <article data-tilt class="projeto-card" id="projeto-vitrine">
+            <div class="projeto-imagem projeto-preview">
+                <img src="assets/projetos/vitrine-marketplace.jpg" alt="Catálogo do Vitrine Marketplace com banner e lista de produtos filtrável." width="1280" height="800" loading="lazy" decoding="async">
+            </div>
+            <div class="projeto-conteudo">
+                <div class="projeto-topo">
+                    <span class="projeto-status">Acadêmico · Individual</span>
+                    <span class="projeto-tipo">Full stack</span>
+                </div>
+                <h3>Vitrine Marketplace</h3>
+                <p>Marketplace com catálogo, carrinho, pedidos, pagamentos de teste e painel de vendas para pequenos lojistas.</p>
+                <dl class="projeto-detalhes">
+                    <div>
+                        <dt>O que foi construído</dt>
+                        <dd>Checkout em transação atômica com reserva de estoque, Stripe Checkout em sandbox com webhook assinado e API REST para produtos, pedidos e avaliações.</dd>
+                    </div>
+                    <div>
+                        <dt>Escopo da versão</dt>
+                        <dd>Pagamentos apenas em ambiente de teste da Stripe. Projeto da disciplina Construção de Backend (IESB).</dd>
+                    </div>
+                </dl>
+                <div class="projeto-techs">
+                    <span>Python</span><span>Django</span><span>DRF</span><span>Stripe</span><span>Render</span>
+                </div>
+                <div class="projeto-botoes">
+                    <a href="https://vitrine-marketplace.onrender.com" target="_blank" rel="noopener noreferrer" class="btn-projeto principal" aria-label="Abrir demonstração do Vitrine Marketplace">Ver demonstração</a>
+                    <a href="https://github.com/fred-rose/vitrine-marketplace" target="_blank" rel="noopener noreferrer" class="btn-projeto secundario" aria-label="Ver código do Vitrine Marketplace">Ver código</a>
+                </div>
+            </div>
+        </article>
+
+        <article data-tilt class="projeto-card" id="projeto-biblioteca">
+            <div class="projeto-imagem projeto-preview">
+                <img src="assets/projetos/biblioteca-django.jpg" alt="Catálogo do Sistema de Biblioteca com livros, disponibilidade e registro de empréstimo." width="1280" height="800" loading="lazy" decoding="async">
+            </div>
+            <div class="projeto-conteudo">
+                <div class="projeto-topo">
+                    <span class="projeto-status">Acadêmico · Individual</span>
+                    <span class="projeto-tipo">Backend</span>
+                </div>
+                <h3>Sistema de Biblioteca</h3>
+                <p>Catálogo, cadastros, empréstimos, devoluções, controle de atrasos e ranking dos livros mais emprestados.</p>
+                <dl class="projeto-detalhes">
+                    <div>
+                        <dt>O que foi construído</dt>
+                        <dd>Modelagem relacional e transações para manter o estoque de cópias consistente, com testes de regras, permissões e concorrência.</dd>
+                    </div>
+                    <div>
+                        <dt>Escopo da versão</dt>
+                        <dd>Execução local com dados fictícios; empréstimos registrados pela equipe.</dd>
+                    </div>
+                </dl>
+                <div class="projeto-techs">
+                    <span>Python</span><span>Django</span><span>SQLite</span><span>ORM</span>
+                </div>
+                <div class="projeto-botoes">
+                    <a href="https://github.com/fred-rose/iesb-biblioteca-django" target="_blank" rel="noopener noreferrer" class="btn-projeto principal" aria-label="Ver código do Sistema de Biblioteca">Ver código</a>
+                </div>
+            </div>
+        </article>
+
+        <article data-tilt class="projeto-card" id="projeto-api">
+            <div class="projeto-imagem projeto-preview projeto-codigo" aria-hidden="true">
+                <pre><code><b>GET</b>  /api/tarefas/?prioridade=alta
+<i>Authorization: Token ••••••</i>
+
+<em>200 OK</em>  → somente tarefas do usuário
+
+<b>GET</b>  /api/tarefas/
+<em class="erro">401</em> → sem token, sem acesso</code></pre>
+            </div>
+            <div class="projeto-conteudo">
+                <div class="projeto-topo">
+                    <span class="projeto-status">Acadêmico · Individual</span>
+                    <span class="projeto-tipo">API REST</span>
+                </div>
+                <h3>API REST de Tarefas</h3>
+                <p>API com CRUD de tarefas, prioridades, prazos, filtros e autenticação por token.</p>
+                <dl class="projeto-detalhes">
+                    <div>
+                        <dt>O que foi construído</dt>
+                        <dd>O servidor define o dono de cada tarefa e restringe consultas e alterações ao usuário autenticado. 8 testes automatizados aprovados.</dd>
+                    </div>
+                    <div>
+                        <dt>Escopo da versão</dt>
+                        <dd>Execução local, sem cadastro público nem paginação.</dd>
+                    </div>
+                </dl>
+                <div class="projeto-techs">
+                    <span>Python</span><span>Django REST Framework</span><span>SQLite</span>
+                </div>
+                <div class="projeto-botoes">
+                    <a href="https://github.com/fred-rose/Projeto-pratico-iesb-3" target="_blank" rel="noopener noreferrer" class="btn-projeto principal" aria-label="Ver código da API REST de Tarefas">Ver código</a>
+                </div>
+            </div>
+        </article>
+
+        <article data-tilt class="projeto-card" id="projeto-docefluxo">
+            <div class="projeto-imagem projeto-preview">
+                <img src="assets/projetos/docefluxo.jpg" alt="Tela do DoceFluxo com metas do dia e cartões de apontamento de embalagem por produto." width="1280" height="800" loading="lazy" decoding="async">
+            </div>
+            <div class="projeto-conteudo">
+                <div class="projeto-topo">
+                    <span class="projeto-status">Protótipo · Individual</span>
+                    <span class="projeto-tipo">Front-end · Operação</span>
+                </div>
+                <h3>DoceFluxo</h3>
+                <p>Protótipo offline para planejar a produção e a embalagem de uma fábrica de doces que abastece quatro lojas.</p>
+                <dl class="projeto-detalhes">
+                    <div>
+                        <dt>O que foi construído</dt>
+                        <dd>Metas por produto e dia, apontamentos rápidos e regras como “campo vazio não é zero” e bloqueio de embalagem acima da produção. Exportação CSV.</dd>
+                    </div>
+                    <div>
+                        <dt>Escopo da versão</dt>
+                        <dd>Dados fictícios salvos no navegador; sem backend nem login.</dd>
+                    </div>
+                </dl>
+                <div class="projeto-techs">
+                    <span>JavaScript</span><span>HTML</span><span>CSS</span><span>localStorage</span>
+                </div>
+                <div class="projeto-botoes">
+                    <a href="https://github.com/fred-rose/projeto-loja-doces" target="_blank" rel="noopener noreferrer" class="btn-projeto principal" aria-label="Ver código do DoceFluxo">Ver código</a>
+                </div>
+            </div>
+        </article>
+    </div>
+
+    <div class="fundamentos" aria-labelledby="fundamentos-titulo">
+        <h3 id="fundamentos-titulo" class="group-heading"><span class="status-dot" aria-hidden="true"></span>Onde comecei: fundamentos de interface</h3>
+        <div class="fundamentos-lista">
+            <a href="https://github.com/fred-rose/agrodrone-tech" target="_blank" rel="noopener noreferrer">
+                <strong>AgroDrone Tech</strong>
+                <span>Protótipo acadêmico com filtro de serviços em JavaScript, carrosséis e modal de orçamento. HTML, CSS, JavaScript e Bootstrap.</span>
+            </a>
+            <a href="https://github.com/fred-rose/projeto-interface-agro" target="_blank" rel="noopener noreferrer">
+                <strong>AgroBrasil</strong>
+                <span>Site informativo com galeria, tabelas e formulário, usando Grid, Flexbox e media queries. HTML e CSS.</span>
+            </a>
+        </div>
     </div>
 </section>
 
@@ -102,363 +286,72 @@
         <div class="sobre-card principal">
             <h3>Quem sou eu</h3>
             <p>
-                Meu nome é Frederico Frassetto de Almeida Rose. Sou estudante de Análise e
-                Desenvolvimento de Sistemas e estou construindo minha carreira profissional
-                na área de tecnologia.
+                Sou estudante de Análise e Desenvolvimento de Sistemas no IESB, em Brasília. Gosto de
+                transformar processos reais — finanças, vendas, estoque, produção — em aplicações que
+                funcionem com confiabilidade.
             </p>
             <p>
-                Tenho interesse em desenvolvimento web, sistemas, banco de dados e criação
-                de soluções digitais que ajudem pessoas e empresas a resolver problemas reais.
+                Por isso dou atenção às regras de negócio, à consistência dos dados e aos testes
+                automatizados, e documento cada projeto no GitHub.
             </p>
         </div>
 
         <div class="sobre-card">
-            <h3>Objetivo profissional</h3>
+            <h3>O que procuro</h3>
             <p>
-                Evoluir como desenvolvedor, participar de projetos práticos e construir uma
-                carreira sólida na área de tecnologia.
+                Estágio em TI, de preferência remoto no período da tarde, com interesse em tecnologia
+                aplicada ao mercado financeiro, qualidade de software e trabalho em equipe.
             </p>
         </div>
 
         <div class="sobre-card">
-            <h3>Área de interesse</h3>
+            <h3>Formação</h3>
             <p>
-                Desenvolvimento web, lógica de programação, sistemas digitais
-                e levantamento de requisitos.
+                <strong>Análise e Desenvolvimento de Sistemas — IESB</strong><br>
+                2026 – 2028 (previsão)
             </p>
+            <p>
+                <strong>Ensino Médio — SEB Brasília</strong><br>
+                Concluído em janeiro de 2025
+            </p>
+            <p>Português nativo · Inglês intermediário</p>
+            <a href="./assets/documentos/curriculo-fred-rose.pdf" class="evidencia-link" download="curriculo-fred-rose.pdf">Baixar currículo em PDF →</a>
         </div>
     </div>
 </section>
-<section id="servicos">
-    <div class="secao-cabecalho">
-        <span class="subtitulo">Dos projetos para a prática</span>
-        <h2>Competências na prática</h2>
-        <p>O que já construí com HTML, CSS e JavaScript, com exemplos disponíveis nos meus repositórios.</p>
-    </div>
-    <h3 class="group-heading"><span class="status-dot" aria-hidden="true"></span>Competências praticadas</h3>
-    <div class="servicos-grid">
-        <div class="servico-card">
-            <div class="servico-icone" aria-hidden="true">💻</div>
-            <h3>Estruturar páginas web</h3>
-            <p>HTML semântico, organização de conteúdo, navegação entre páginas, tabelas e campos de formulário no AgroBrasil.</p>
-            <a class="evidencia-link" href="#projeto-agrobrasil">Conhecer o AgroBrasil →</a>
-        </div>
-        <div class="servico-card">
-            <div class="servico-icone" aria-hidden="true">🎨</div>
-            <h3>Adaptar layouts às telas</h3>
-            <p>Uso de CSS Grid, Flexbox e media queries no AgroBrasil, além de colunas e menu responsivo do Bootstrap no AgroDrone Tech.</p>
-            <a class="evidencia-link" href="#projeto-agrodrone">Conhecer o AgroDrone Tech →</a>
-        </div>
-        <div class="servico-card">
-            <div class="servico-icone" aria-hidden="true">⚡</div>
-            <h3>Criar filtros com JavaScript</h3>
-            <p>Lógica de programação aplicada ao filtro de serviços do AgroDrone Tech: leitura do campo, comparação de textos e atualização da interface.</p>
-            <a class="evidencia-link" href="https://github.com/fred-rose/agrodrone-tech/blob/main/js/script.js" target="_blank" rel="noopener noreferrer">Ver a implementação →</a>
-        </div>
-        <div class="servico-card">
-            <div class="servico-icone" aria-hidden="true">🧩</div>
-            <h3>Integrar componentes de interface</h3>
-            <p>Carrosséis, perguntas expansíveis e uma janela de orçamento com Bootstrap, combinados com estilos próprios no AgroDrone Tech.</p>
-            <a class="evidencia-link" href="#projeto-agrodrone">Explorar o projeto →</a>
-        </div>
-    </div>
-    <div class="practice-note">
-        <span aria-hidden="true">↳</span>
-        <p><strong>Organização de projetos e GitHub.</strong> Arquivos de estilos, scripts e imagens separados no AgroDrone Tech, com código e histórico de commits disponíveis para consulta.</p>
-    </div>
-    <div class="learning-path" aria-labelledby="estudando-titulo">
-        <div>
-            <span class="learning-label">Atualmente estudando</span>
-            <h3 id="estudando-titulo">Da interface ao que acontece por trás dela.</h3>
-            <p>Aprofundando os fundamentos para conectar páginas, aplicações e dados.</p>
-        </div>
-        <ol class="learning-steps">
-            <li><span aria-hidden="true">01</span><div><h4>Backend com Python e Django</h4><p>Estudo da construção de aplicações no servidor e da organização de projetos web.</p></div></li>
-            <li><span aria-hidden="true">02</span><div><h4>Banco de dados e SQL</h4><p>Estudos com MySQL, SQLite e PostgreSQL — em aprendizado.</p></div></li>
-            <li><span aria-hidden="true">03</span><div><h4>Como a web se conecta</h4><p>Arquitetura cliente-servidor, fundamentos de HTTP/HTTPS e versionamento com Git e GitHub.</p></div></li>
-        </ol>
-    </div>
-</section>
+
 <section id="tecnologias">
     <div class="secao-cabecalho">
-        <span class="subtitulo">Meu repertório, em evolução</span>
-        <h2>Tecnologias e ferramentas</h2>
-        <p>O que utilizo nos projetos e o que estou estudando para ampliar minha prática em desenvolvimento web.</p>
+        <span class="subtitulo">Usadas nos projetos</span>
+        <h2>Tecnologias</h2>
+        <p>Cada tecnologia listada aparece em pelo menos um dos projetos acima. O que ainda estou estudando aparece separado.</p>
     </div>
     <div class="stack-legend">
-        <span><i class="status-dot" aria-hidden="true"></i> Tecnologias que utilizo</span>
-        <span><i class="status-dot status-study" aria-hidden="true"></i> Tecnologias e conceitos em estudo</span>
+        <span><i class="status-dot" aria-hidden="true"></i> Usadas em projetos</span>
+        <span><i class="status-dot status-study" aria-hidden="true"></i> Em estudo</span>
     </div>
     <div class="stack-layout">
         <article class="stack-panel stack-frontend" data-tilt>
-            <div class="stack-title"><span class="stack-code" aria-hidden="true">&lt;/&gt;</span><div><span class="stack-eyebrow">01 / A experiência na tela</span><h3>Frontend</h3></div></div>
-            <p>Estrutura, estilo e comportamento para construir interfaces web.</p>
+            <div class="stack-title"><span class="stack-code" aria-hidden="true">&lt;/&gt;</span><div><span class="stack-eyebrow">01 / Interface</span><h3>Front-end</h3></div></div>
             <div class="stack-used">
-                <h4>Tecnologias que utilizo</h4>
-                <div class="stack-tokens"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Bootstrap</span></div>
-                <a class="evidencia-link" href="#projetos">Na prática: AgroDrone Tech e AgroBrasil →</a>
+                <div class="stack-tokens"><span>React</span><span>TypeScript</span><span>JavaScript</span><span>HTML</span><span>CSS</span><span>Tailwind CSS</span><span>Bootstrap</span></div>
+                <a class="evidencia-link" href="#projeto-vertice">Na prática: Vértice Finance e DoceFluxo →</a>
             </div>
-            <div class="stack-study-line"><span class="learning-label">Em estudo</span><p>TypeScript <span aria-hidden="true">/</span> Vite</p></div>
         </article>
         <article class="stack-panel stack-tools" data-tilt>
-            <div class="stack-title"><span class="stack-code" aria-hidden="true">{ }</span><div><span class="stack-eyebrow">02 / O processo</span><h3>Ferramentas</h3></div></div>
-            <dl class="tool-list">
-                <div><dt>GitHub</dt><dd>Publicação dos projetos e consulta ao histórico de commits.</dd></div>
-                <div><dt>Git <span class="inline-study">Estudando</span></dt><dd>Fundamentos de versionamento e organização das alterações.</dd></div>
-                <div><dt>VS Code</dt><dd>Ferramenta do meu ambiente de estudo e desenvolvimento.</dd></div>
-            </dl>
+            <div class="stack-title"><span class="stack-code" aria-hidden="true">{ }</span><div><span class="stack-eyebrow">02 / Qualidade</span><h3>Testes e ferramentas</h3></div></div>
+            <div class="stack-tokens"><span>Vitest</span><span>Playwright</span><span>Git</span><span>GitHub</span><span>Vite</span><span>Vercel</span><span>VS Code</span></div>
+            <p>Testes unitários e E2E, depuração, documentação técnica e controle de versão.</p>
         </article>
         <article class="stack-panel stack-backend" data-tilt>
-            <div class="stack-title"><span class="stack-code" aria-hidden="true">→_</span><div><span class="stack-eyebrow">03 / Além da interface</span><h3>Backend</h3></div></div>
-            <span class="learning-label">Em aprendizado</span>
-            <div class="stack-tokens stack-tokens-study"><span>Python</span><span>Django</span></div>
-            <p>Estudando a construção de aplicações no servidor e sua relação com a interface.</p>
+            <div class="stack-title"><span class="stack-code" aria-hidden="true">→_</span><div><span class="stack-eyebrow">03 / Servidor</span><h3>Back-end</h3></div></div>
+            <div class="stack-tokens"><span>Python</span><span>Django</span><span>Django REST Framework</span><span>REST API</span></div>
+            <a class="evidencia-link" href="#projeto-vitrine">Na prática: Vitrine, Biblioteca e API de Tarefas →</a>
         </article>
         <article class="stack-panel stack-database" data-tilt>
-            <div class="stack-title"><span class="stack-code" aria-hidden="true">[::]</span><div><span class="stack-eyebrow">04 / A informação</span><h3>Banco de dados</h3></div></div>
-            <div class="database-focus"><h4>PostgreSQL</h4><span class="learning-label">Estudando</span></div>
-            <p>Ampliando os estudos de banco de dados e SQL.</p>
-            <div class="stack-study-line"><span class="learning-label">Também em estudo</span><p>MySQL <span aria-hidden="true">/</span> SQLite</p></div>
-        </article>
-        <article class="stack-panel stack-concepts">
-            <div><span class="stack-eyebrow">05 / Os fundamentos</span><h3>Conceitos em estudo</h3></div>
-            <p>Desenvolvimento Web <span aria-hidden="true">·</span> Cliente-Servidor <span aria-hidden="true">·</span> HTTP/HTTPS <span aria-hidden="true">·</span> Banco de Dados <span aria-hidden="true">·</span> SQL</p>
-            <a class="evidencia-link" href="https://github.com/fred-rose" target="_blank" rel="noopener noreferrer">Acompanhe no GitHub →</a>
-        </article>
-    </div>
-</section>
-        <section id="curriculo">
-    <div class="secao-cabecalho">
-        <span class="subtitulo">Minha trajetória profissional</span>
-        <h2>Currículo</h2>
-        <p>
-            Um resumo da minha formação, habilidades e objetivos profissionais na área de tecnologia.
-        </p>
-    </div>
-
-    <div class="curriculo-container">
-        <div class="curriculo-info">
-            <div class="curriculo-card destaque">
-                <span class="card-numero">01</span>
-                <h3>Formação Acadêmica</h3>
-                <p>
-                    Estudante de Análise e Desenvolvimento de Sistemas no IESB,
-                    com foco em desenvolvimento de sistemas, programação, banco de dados
-                    e soluções digitais.
-                </p>
-            </div>
-
-            <div class="curriculo-card">
-                <span class="card-numero">02</span>
-                <h3>Objetivo Profissional</h3>
-                <p>
-                    Busco oportunidades para aplicar meus conhecimentos em tecnologia,
-                    desenvolver projetos reais e crescer profissionalmente como desenvolvedor.
-                </p>
-            </div>
-
-            <div class="curriculo-card">
-                <span class="card-numero">03</span>
-                <h3>Área de Interesse</h3>
-                <p>
-                    Desenvolvimento web, lógica de programação, banco de dados,
-                    levantamento de requisitos e criação de sistemas digitais.
-                </p>
-            </div>
-        </div>
-
-        <div class="curriculo-lateral">
-            <div class="curriculo-box">
-                <h3>Tecnologias utilizadas</h3>
-                <div class="skills">
-                    <span>HTML</span>
-                    <span>CSS</span>
-                    <span>JavaScript</span>
-                    <span>Bootstrap</span>
-                    <span>GitHub</span>
-                </div>
-                <a class="evidencia-link" href="#projetos">Conhecer os projetos →</a>
-                <div class="resume-study">
-                    <span class="learning-label">Atualmente estudando</span>
-                    <p>Python, Django, TypeScript, Vite, Git e fundamentos de backend e SQL. MySQL, SQLite e PostgreSQL em aprendizado.</p>
-                    <a class="evidencia-link" href="#tecnologias">Explorar tecnologias e estudos →</a>
-                </div>
-            </div>
-
-            <div class="curriculo-box">
-                <h3>Competências Profissionais</h3>
-
-                <div class="skills">
-                    <span>Organização</span>
-                    <span>Comunicação</span>
-                    <span>Aprendizado rápido</span>
-                    <span>Trabalho em equipe</span>
-                    <span>Resolução de problemas</span>
-                    <span>Responsabilidade</span>
-                </div>
-            </div>
-
-            <div class="baixar-curriculo">
-                <h3>Currículo em PDF</h3>
-                <p>
-                    Baixe uma versão em PDF do meu currículo profissional.
-                </p>
-
-                <a href="./assets/documentos/curriculo-fred-rose.pdf" class="btn btn-principal" download="curriculo-fred-rose.pdf">
-    Baixar currículo
-</a>
-            </div>
-        </div>
-    </div>
-</section>
-<section id="trajetoria">
-    <div class="secao-cabecalho">
-        <span class="subtitulo">Minha evolução</span>
-        <h2>Linha do tempo</h2>
-        <p>
-            Um resumo da minha trajetória acadêmica e profissional na área de tecnologia,
-            mostrando minha evolução até a construção deste portfólio.
-        </p>
-    </div>
-
-    <div class="timeline">
-        <div class="timeline-item">
-            <div class="timeline-card">
-                <span class="timeline-ano">2025</span>
-                <h3>Conclusão do Ensino Médio</h3>
-                <p>
-                    Conclusão do Ensino Médio no SEB Brasília, fortalecendo minha base
-                    acadêmica e iniciando minha preparação para a área profissional.
-                </p>
-            </div>
-            <div class="timeline-ponto"></div>
-        </div>
-
-        <div class="timeline-item">
-            <div class="timeline-card">
-                <span class="timeline-ano">2026</span>
-                <h3>Início da graduação em ADS</h3>
-                <p>
-                    Início do curso de Análise e Desenvolvimento de Sistemas no IESB,
-                    com foco em programação, banco de dados, sistemas e tecnologia.
-                </p>
-            </div>
-            <div class="timeline-ponto"></div>
-        </div>
-
-        <div class="timeline-item">
-            <div class="timeline-card">
-                <span class="timeline-ano">2026</span>
-                <h3>Estudos em desenvolvimento web</h3>
-                <p>
-                    Prática em HTML, CSS e JavaScript por meio de páginas informativas,
-                    layouts responsivos e interações com componentes Bootstrap.
-                </p>
-            </div>
-            <div class="timeline-ponto"></div>
-        </div>
-
-        <div class="timeline-item">
-            <div class="timeline-card">
-                <span class="timeline-ano">2026</span>
-                <h3>Criação do portfólio profissional</h3>
-                <p>
-                    Desenvolvimento deste site para apresentar minha carreira, currículo,
-                    habilidades, projetos e evolução profissional na tecnologia.
-                </p>
-            </div>
-            <div class="timeline-ponto"></div>
-        </div>
-
-        <div class="timeline-item">
-            <div class="timeline-card">
-                <span class="timeline-ano">2028</span>
-                <h3>Previsão de conclusão da graduação</h3>
-                <p>
-                    Previsão de conclusão do curso de Análise e Desenvolvimento de Sistemas,
-                    consolidando minha formação e meus conhecimentos na área.
-                </p>
-            </div>
-            <div class="timeline-ponto"></div>
-        </div>
-    </div>
-</section>
-        <section id="projetos">
-    <div class="secao-cabecalho">
-        <span class="subtitulo">Código aberto para conhecer meu trabalho</span>
-        <h2>Projetos</h2>
-        <p>Do conteúdo estruturado em HTML às interações com JavaScript: dois projetos que mostram minha prática em desenvolvimento de interfaces.</p>
-    </div>
-    <div class="projetos-grid">
-        <article data-tilt class="projeto-card destaque" id="projeto-agrodrone">
-            <div class="projeto-imagem projeto-preview">
-                <img src="assets/projetos/agrodrone-tech.jpg" alt="Página inicial do AgroDrone Tech, com menu verde e banner sobre drones agrícolas." width="1280" height="800" loading="lazy" decoding="async">
-                <span>Projeto em destaque</span>
-            </div>
-            <div class="projeto-conteudo">
-                <div class="projeto-topo">
-                    <span class="projeto-status">Protótipo de interface</span>
-                    <span class="projeto-tipo">Web · Acadêmico</span>
-                </div>
-                <h3>AgroDrone Tech</h3>
-                <p>Trabalho de Projeto de Interface que apresenta serviços de drones agrícolas para uma empresa fictícia. Reúne páginas de início, serviços, equipe, apresentação e contato.</p>
-                <dl class="projeto-detalhes">
-                    <div>
-                        <dt>O que foi construído</dt>
-                        <dd>Filtro de serviços por texto, carrosséis, perguntas expansíveis e uma janela com formulário de orçamento.</dd>
-                    </div>
-                    <div>
-                        <dt>Prática demonstrada</dt>
-                        <dd>Integração de HTML, CSS próprio, componentes Bootstrap e manipulação do DOM com JavaScript.</dd>
-                    </div>
-                    <div>
-                        <dt>Escopo da versão</dt>
-                        <dd>Protótipo de front-end. Os formulários demonstram a interface; o envio de dados não está implementado.</dd>
-                    </div>
-                </dl>
-                <div class="projeto-techs">
-                    <span>HTML</span><span>CSS</span><span>JavaScript</span><span>Bootstrap</span>
-                </div>
-                <div class="projeto-botoes">
-                    <a href="https://github.com/fred-rose/agrodrone-tech" target="_blank" rel="noopener noreferrer" class="btn-projeto principal" aria-label="Ver código do AgroDrone Tech">Ver código</a>
-                    <a href="assets/projetos/agrodrone-tech.jpg" target="_blank" rel="noopener noreferrer" class="btn-projeto secundario" aria-label="Abrir prévia do AgroDrone Tech">Abrir prévia</a>
-                </div>
-            </div>
-        </article>
-        <article data-tilt class="projeto-card" id="projeto-agrobrasil">
-            <div class="projeto-imagem projeto-preview">
-                <img src="assets/projetos/agrobrasil.jpg" alt="Página inicial do AgroBrasil, com o título O Poder do Agronegócio e navegação entre as páginas." width="1280" height="800" loading="lazy" decoding="async">
-                <span>HTML e CSS na prática</span>
-            </div>
-            <div class="projeto-conteudo">
-                <div class="projeto-topo">
-                    <span class="projeto-status">Interface estática</span>
-                    <span class="projeto-tipo">Web</span>
-                </div>
-                <h3>AgroBrasil</h3>
-                <p>Site informativo sobre agronegócio, com quatro páginas: início, galeria e mídia, dados e tabelas, e contato.</p>
-                <dl class="projeto-detalhes">
-                    <div>
-                        <dt>O que foi construído</dt>
-                        <dd>Navegação entre páginas, galeria com imagens, vídeo incorporado, tabelas HTML e formulário com diferentes tipos de campo.</dd>
-                    </div>
-                    <div>
-                        <dt>Prática demonstrada</dt>
-                        <dd>Estruturação de conteúdo e estilização com CSS compartilhado, Grid, Flexbox e ajustes por largura de tela.</dd>
-                    </div>
-                    <div>
-                        <dt>Escopo da versão</dt>
-                        <dd>Páginas estáticas: as tabelas são conteúdo HTML e o formulário não possui processamento no servidor.</dd>
-                    </div>
-                </dl>
-                <div class="projeto-techs">
-                    <span>HTML</span><span>CSS</span>
-                </div>
-                <div class="projeto-botoes">
-                    <a href="https://github.com/fred-rose/projeto-interface-agro" target="_blank" rel="noopener noreferrer" class="btn-projeto principal" aria-label="Ver código do AgroBrasil">Ver código</a>
-                    <a href="assets/projetos/agrobrasil.jpg" target="_blank" rel="noopener noreferrer" class="btn-projeto secundario" aria-label="Abrir prévia do AgroBrasil">Abrir prévia</a>
-                </div>
-            </div>
+            <div class="stack-title"><span class="stack-code" aria-hidden="true">[::]</span><div><span class="stack-eyebrow">04 / Dados</span><h3>Banco de dados</h3></div></div>
+            <div class="stack-tokens"><span>SQL</span><span>SQLite</span><span>IndexedDB</span><span>Modelagem relacional</span></div>
+            <div class="stack-study-line"><span class="learning-label">Em estudo</span><p>MySQL <span aria-hidden="true">/</span> PostgreSQL</p></div>
         </article>
     </div>
 </section>
@@ -468,8 +361,8 @@
         <span class="subtitulo">Vamos conversar</span>
         <h2>Contato</h2>
         <p>
-            Estou aberto a oportunidades, projetos, networking e conexões na área de tecnologia.
-            Entre em contato comigo pelos canais abaixo.
+            Estou aberto a oportunidades de estágio e conexões na área de tecnologia.
+            Entre em contato pelos canais abaixo.
         </p>
     </div>
 
@@ -520,9 +413,8 @@
             <a href="#inicio" class="footer-logo">Fred Rose<span>.</span></a>
 
             <p>
-                Desenvolvedor Web em formação e estudante de Análise e Desenvolvimento
-                de Sistemas, criando soluções digitais com foco em organização,
-                aprendizado e evolução profissional.
+                Estudante de Análise e Desenvolvimento de Sistemas no IESB,
+                construindo aplicações web com React, TypeScript, Python e Django.
             </p>
 
             <div class="footer-social">
@@ -536,19 +428,20 @@
             <h3>Navegação</h3>
 
             <a href="#inicio">Início</a>
-            <a href="#sobre">Sobre mim</a>
-            <a href="#servicos">Competências</a>
-            <a href="#tecnologias">Tecnologias</a>
             <a href="#projetos">Projetos</a>
+            <a href="#sobre">Sobre mim</a>
+            <a href="#tecnologias">Tecnologias</a>
+            <a href="#contato">Contato</a>
         </div>
 
         <div class="footer-coluna">
             <h3>Currículo</h3>
 
-            <a href="#curriculo">Ver currículo</a>
-            <a href="#trajetoria">Minha trajetória</a>
             <a href="./assets/documentos/curriculo-fred-rose.pdf" download="curriculo-fred-rose.pdf">
                 Baixar PDF
+            </a>
+            <a href="./assets/documentos/curriculo-fred-rose-ats.pdf" download="curriculo-fred-rose-ats.pdf">
+                Versão ATS (texto simples)
             </a>
         </div>
 
@@ -558,7 +451,7 @@
             <p>Brasília - DF</p>
             <p>pato.p.rose@gmail.com</p>
             <p>GitHub: @fred-rose</p>
-            <p>LinkedIn: @fred-rose</p>
+            <p><a href="https://www.linkedin.com/in/fred-rose-a3b5451b2/" target="_blank" rel="noopener noreferrer">LinkedIn</a></p>
         </div>
     </div>
 
