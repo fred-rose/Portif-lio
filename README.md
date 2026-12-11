@@ -1,6 +1,6 @@
 # Fred Rose — Portfólio
 
-Site: https://portiflio-gold.vercel.app/
+Site: https://portiflio-gold.vercel.app/ · English version: https://portiflio-gold.vercel.app/en/
 
 Portfólio de Fred Rose, estudante de Análise e Desenvolvimento de Sistemas no IESB, em busca de estágio em TI.
 
@@ -40,17 +40,19 @@ Com o Playwright disponível no ambiente:
 node tools/verify.cjs
 ```
 
+Para verificar a versão em inglês, defina `PAGE_PATH=/en/` antes do comando.
+
 O script verifica layout em 12 larguras (de 320 a 1920 px), menu, âncoras, movimento reduzido, fallback sem WebGL, sem JavaScript, links dos projetos e ausência de erros no console. Detalhes em `docs/`.
 
 ## Currículo
 
-A fonte editável está em `resume/curriculo.html`. Para gerar os PDFs de novo:
+As fontes editáveis estão em `resume/curriculo.html` (português) e `resume/resume-en.html` (inglês). Para gerar os PDFs de novo:
 
 ```text
 node resume/gerar-pdfs.cjs
 ```
 
-São gerados `assets/documentos/curriculo-fred-rose.pdf` (visual) e `curriculo-fred-rose-ats.pdf` (texto linear para plataformas de recrutamento).
+São gerados `assets/documentos/curriculo-fred-rose.pdf` (visual) e `curriculo-fred-rose-ats.pdf` (texto linear para plataformas de recrutamento), além das versões em inglês `resume-fred-rose-en.pdf` e `resume-fred-rose-en-ats.pdf`.
 
 ## Contato
 

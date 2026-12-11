@@ -2,6 +2,8 @@
 /* Navegacao e acessibilidade funcionam independentemente da camada visual. */
 (() => {
     "use strict";
+    const isEnglish = (document.documentElement.lang || "").toLowerCase().startsWith("en");
+    const t = (pt, en) => (isEnglish ? en : pt);
 
     function createRuntime() {
         const root = document.documentElement;
@@ -129,7 +131,7 @@
             menu.classList.toggle("ativo", open);
             button.textContent = open ? "✕" : "☰";
             button.setAttribute("aria-expanded", String(open));
-            button.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu");
+            button.setAttribute("aria-label", open ? t("Fechar menu", "Close menu") : t("Abrir menu", "Open menu"));
         }
         runtime.listen(button, "click", () => setMenu(button.getAttribute("aria-expanded") !== "true"));
         runtime.listen(menu, "click", event => {
@@ -153,7 +155,9 @@
         runtime.listen(header, "focusout", event => {
             // WebKit pode desfocar o botao no clique sem indicar um novo alvo.
             // O clique externo ja fecha o menu; aqui acompanhamos a navegacao por teclado.
-            if ((event.relatedTarget || keyboardNavigation) && !header.contains(event.relatedTarget)) setMenu(false);
+            // O seletor de idioma fica no header, mas fora do menu: sair do menu tambem o fecha.
+            const next = event.relatedTarget;
+            if ((next || keyboardNavigation) && !menu?.contains(next) && !button?.contains(next)) setMenu(false);
         });
         runtime.listen(matchMedia("(max-width: 1200px)"), "change", () => setMenu(false));
         runtime.listen(top, "click", () => {
@@ -193,7 +197,7 @@
         runtime.listen(button, "click", runtime.toggleMotion);
         runtime.onPolicy(state => {
             button.disabled = runtime.isReduced();
-            button.textContent = runtime.isReduced() ? "Movimento reduzido" : state.motion ? "Pausar animações" : "Ativar animações";
+            button.textContent = runtime.isReduced() ? t("Movimento reduzido", "Reduced motion") : state.motion ? t("Pausar animações", "Pause animations") : t("Ativar animações", "Play animations");
             button.setAttribute("aria-pressed", String(!state.motion));
         });
     }
@@ -207,11 +211,11 @@
             if (!button) return;
             event.preventDefault();
             if (toast) toast.textContent = "";
-            let message = "Copie o e-mail: pato.p.rose@gmail.com";
+            let message = t("Copie o e-mail: pato.p.rose@gmail.com", "Copy the email: pato.p.rose@gmail.com");
             try {
                 if (navigator.clipboard?.writeText) {
                     await navigator.clipboard.writeText("pato.p.rose@gmail.com");
-                    message = "E-mail copiado para a área de transferência.";
+                    message = t("E-mail copiado para a área de transferência.", "Email copied to clipboard.");
                 }
             } catch { /* O endereco permanece disponivel para copia manual. */ }
             if (runtime.disposed || !toast) return;

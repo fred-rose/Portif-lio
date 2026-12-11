@@ -6,7 +6,7 @@ const path = require('node:path');
 const { chromium, webkit } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const engine = process.env.BROWSER_ENGINE || 'chromium';
 assert.ok(['chromium', 'webkit'].includes(engine), 'BROWSER_ENGINE must be chromium or webkit');
-const url = 'http://127.0.0.1:4173';
+const url = 'http://127.0.0.1:4173' + (process.env.PAGE_PATH || '/');
 const output = fs.mkdtempSync(path.join(os.tmpdir(), 'portfolio-validation-'));
 const channel = process.platform === 'win32' ? 'msedge' : undefined;
 
@@ -42,7 +42,7 @@ async function instrument(page) {
         page.on('pageerror', error => errors.push(error.message));
         page.on('console', message => { if (message.type() === 'error') errors.push(message.text()); });
         page.on('response', response => { if (response.status() >= 400) badRequests.push(response.url()); });
-        page.on('request', request => { if (!request.url().startsWith(url)) externalRequests.push(request.url()); });
+        page.on('request', request => { if (!request.url().startsWith(new URL(url).origin + '/')) externalRequests.push(request.url()); });
     };
     try {
         const page = await browser.newPage();

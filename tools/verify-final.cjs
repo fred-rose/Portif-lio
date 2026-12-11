@@ -23,17 +23,17 @@ module.exports = async function verifyFinal(browser, url, watch) {
         for (const button of await page.locator('[data-copy-email]').all()) {
             assert.equal(await button.evaluate(e => e.tagName), 'BUTTON');
             await button.focus(); await page.keyboard.press('Enter');
-            await page.waitForFunction(() => document.querySelector('[role="status"]').textContent.includes('E-mail copiado'));
+            await page.waitForFunction(() => document.querySelector('[role="status"]').textContent.match(/E-mail copiado|Email copied/));
             assert.equal(await page.evaluate(() => window.__copied), 'pato.p.rose@gmail.com');
             assert.ok(await button.evaluate(e => getComputedStyle(e).outlineStyle !== 'none'), 'Keyboard focus is visible');
-            assert.equal(page.url(), url + '/');
+            assert.equal(page.url(), new URL(url).href);
         }
         await page.evaluate(() => { window.__denyCopy = true; });
         await page.locator('[data-copy-email]').first().click();
-        await page.waitForFunction(() => document.querySelector('[role="status"]').textContent.startsWith('Copie o e-mail:'));
+        await page.waitForFunction(() => document.querySelector('[role="status"]').textContent.match(/^(Copie o e-mail|Copy the email):/));
         await page.evaluate(() => { Object.defineProperty(navigator, 'clipboard', { value: undefined }); });
         await page.locator('[data-copy-email]').last().focus(); await page.keyboard.press('Space');
-        assert.match(await page.locator('[role="status"]').textContent(), /Copie o e-mail:/);
+        assert.match(await page.locator('[role="status"]').textContent(), /Copie o e-mail:|Copy the email:/);
         assert.equal(await page.locator('[role="status"]').getAttribute('aria-atomic'), 'true');
         console.log('Email: native buttons, Enter/Space, success, denied/missing clipboard, live feedback: PASS');
 
@@ -63,6 +63,8 @@ module.exports = async function verifyFinal(browser, url, watch) {
         await keyboard.locator('#menu a[href="#projetos"]').focus(); await keyboard.keyboard.press('Enter');
         assert.equal(await keyboard.evaluate(() => document.activeElement.id), 'projetos');
         assert.equal(await keyboard.locator('#menu').isVisible(), false);
+        // O botao aparece no proximo frame apos a rolagem; esperar evita leitura nula intermitente.
+        await keyboard.locator('#voltar-topo').waitFor({ state: 'visible' });
         assert.equal((await keyboard.locator('#voltar-topo').boundingBox()).width, 52);
         console.log('Keyboard: skip link, Tab/Shift+Tab, Space/Enter, Escape, section focus: PASS');
 

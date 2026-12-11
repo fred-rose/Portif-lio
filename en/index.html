@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Fred Rose | Systems Development Internship</title>
+
+    <meta name="description" content="Portfolio of Fred Rose, a Systems Analysis and Development student at IESB (Brazil). Projects built with React, TypeScript, Python, Django and automated tests.">
+    <meta name="author" content="Fred Rose">
+    <meta name="keywords" content="Fred Rose, Frederico Frassetto de Almeida Rose, portfolio, internship, React, TypeScript, Python, Django, IESB">
+
+    <meta name="theme-color" content="#020617">
+
+    <meta property="og:title" content="Fred Rose | Systems Development Internship">
+    <meta property="og:description" content="Projects by Fred Rose, a Systems Analysis and Development student at IESB: applications built with React, TypeScript, Python, Django, data and automated tests.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://portiflio-gold.vercel.app/en/">
+    <meta property="og:image" content="https://portiflio-gold.vercel.app/assets/imagens/og-fred-rose.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Fred Rose — systems development and software quality portfolio.">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:locale:alternate" content="pt_BR">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://portiflio-gold.vercel.app/en/">
+    <link rel="alternate" hreflang="pt-BR" href="https://portiflio-gold.vercel.app/">
+    <link rel="alternate" hreflang="en" href="https://portiflio-gold.vercel.app/en/">
+    <link rel="alternate" hreflang="x-default" href="https://portiflio-gold.vercel.app/">
+
+    <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../styles/experience.css">
+</head>
+<body>
+    <a class="skip-link" href="#conteudo">Skip to content</a>
+    <div class="page-atmosphere" aria-hidden="true"><i></i><i></i></div>
+    <div class="cursor-light" aria-hidden="true"></div>
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+    <header>
+    <div class="logo-area">
+        <h1>Fred Rose</h1>
+        <p>Systems Dev student · IESB</p>
+    </div>
+
+    <button class="menu-btn" id="menu-btn" type="button" aria-label="Open menu" aria-controls="menu" aria-expanded="false">
+        ☰
+    </button>
+
+    <nav id="menu" aria-label="Main navigation">
+    <a href="#inicio">Home</a>
+    <a href="#projetos">Projects</a>
+    <a href="#sobre">About me</a>
+    <a href="#tecnologias">Tech stack</a>
+    <a href="#contato">Contact</a>
+</nav>
+
+    <div class="lang-switch" role="group" aria-label="Language">
+        <a href="../" hreflang="pt-BR" lang="pt-BR" title="Ver em português"><abbr title="Português">PT</abbr></a>
+        <a href="./" hreflang="en" lang="en" aria-current="page" title="English (current)"><abbr title="English">EN</abbr></a>
+    </div>
+</header>
+
+    <main id="conteudo" tabindex="-1">
+
+        <section id="inicio" class="hero">
+    <div class="hero-backdrop" aria-hidden="true" data-depth="0.025"></div>
+    <div class="hero-conteudo">
+        <span class="tag">Open to internships</span>
+
+        <h2><span class="hero-saudacao">Hi, I'm</span>Fred Rose<span class="hero-ponto">.</span></h2>
+        <p class="hero-nome-completo">Frederico Frassetto de Almeida Rose</p>
+        <h3 class="texto-digitado">Systems development and software quality</h3>
+
+        <p>
+            Systems Analysis and Development student at IESB in Brasília, Brazil. I build web
+            applications with React, TypeScript, Python and Django, with a focus on business rules,
+            data and automated testing.
+        </p>
+
+        <div class="botoes-hero">
+            <a href="#projetos" class="btn btn-principal">View projects</a>
+            <a href="../assets/documentos/resume-fred-rose-en.pdf" class="btn btn-secundario" download="resume-fred-rose-en.pdf">Download résumé</a>
+        </div>
+        <div class="hero-explorar">
+            <a href="#projetos" class="explore-link"><span aria-hidden="true">↓</span> Explore my projects</a>
+            <button class="motion-toggle" type="button" id="motion-toggle" aria-pressed="false" hidden>Pause animations</button>
+        </div>
+    </div>
+
+    <div class="hero-foto hero-visual">
+        <div class="hero-scene" id="hero-scene" aria-hidden="true" data-scene="fallback"></div>
+        <div class="portrait-orbit" aria-hidden="true" data-depth="0.055"><i></i><i></i><i></i></div>
+        <div class="portrait-plane" data-depth="0.09">
+            <div class="foto-card">
+                <img src="../assets/imagens/minha-foto.jpeg" alt="Photo of Fred Rose" width="960" height="1280" fetchpriority="high" decoding="async">
+            </div>
+        </div>
+        <span class="visual-note visual-note-top" data-depth="0.12" aria-hidden="true"><b>&lt;/&gt;</b> React · Django · Testing</span>
+        <span class="visual-note visual-note-bottom" data-depth="0.15" aria-hidden="true"><i></i> Brasília, Brazil · Remote</span>
+    </div>
+</section>
+
+        <section id="projetos">
+    <div class="secao-cabecalho">
+        <span class="subtitulo">Open source on GitHub</span>
+        <h2>Projects</h2>
+        <p>Applications I built on my own, from the front end to the database. Each project describes what was built and the limits of its current version.</p>
+    </div>
+
+    <div class="projetos-grid">
+        <article data-tilt class="projeto-card destaque" id="projeto-vertice">
+            <div class="projeto-imagem projeto-preview">
+                <img src="../assets/projetos/vertice-finance.jpg" alt="Vértice Finance overview screen showing balance, income, expenses and a trend chart." width="1280" height="800" loading="lazy" decoding="async">
+                <span>Featured project</span>
+            </div>
+            <div class="projeto-conteudo">
+                <div class="projeto-topo">
+                    <span class="projeto-status">Personal project · Individual</span>
+                    <span class="projeto-tipo">Front end · Data</span>
+                </div>
+                <h3>Vértice Finance</h3>
+                <p>Personal finance app with interactive dashboards, income and expense analysis, budgets, goals and projections.</p>
+                <dl class="projeto-detalhes">
+                    <div>
+                        <dt>What I built</dt>
+                        <dd>CSV/XLSX import with column mapping, validation and duplicate handling; CSV/JSON export; IndexedDB persistence and cross-tab sync.</dd>
+                    </div>
+                    <div>
+                        <dt>Technical decisions</dt>
+                        <dd>Financial calculations use integer cents to avoid rounding errors. 679 unit tests and 9 end-to-end tests passed in validation with Vitest and Playwright.</dd>
+                    </div>
+                    <div>
+                        <dt>Current scope</dt>
+                        <dd>Data stays in the browser: no back end, login or bank integration.</dd>
+                    </div>
+                </dl>
+                <div class="projeto-techs">
+                    <span>React</span><span>TypeScript</span><span>Vite</span><span>Tailwind CSS</span><span>Vitest</span><span>Playwright</span>
+                </div>
+                <div class="projeto-botoes">
+                    <a href="https://vertice-finance-sigma.vercel.app" target="_blank" rel="noopener noreferrer" class="btn-projeto principal" aria-label="Open the Vértice Finance live demo">Live demo</a>
+                    <a href="https://github.com/fred-rose/vertice-finance" target="_blank" rel="noopener noreferrer" class="btn-projeto secundario" aria-label="View the Vértice Finance source code">View code</a>
+                </div>
+            </div>
+        </article>
+
+        <article data-tilt class="projeto-card" id="projeto-vitrine">
+            <div class="projeto-imagem projeto-preview">
+                <img src="../assets/projetos/vitrine-marketplace.jpg" alt="Vitrine Marketplace catalog with a banner and a filterable product list." width="1280" height="800" loading="lazy" decoding="async">
+            </div>
+            <div class="projeto-conteudo">
+                <div class="projeto-topo">
+                    <span class="projeto-status">Academic project (IESB) · Individual</span>
+                    <span class="projeto-tipo">Full stack</span>
+                </div>
+                <h3>Vitrine Marketplace</h3>
+                <p>Marketplace with a catalog, cart, orders, test payments and a sales dashboard for small sellers.</p>
+                <dl class="projeto-detalhes">
+                    <div>
+                        <dt>What I built</dt>
+                        <dd>Checkout in an atomic transaction with stock reservation, Stripe Checkout in sandbox mode with a signed webhook, and a REST API for products, orders and reviews.</dd>
+                    </div>
+                    <div>
+                        <dt>Current scope</dt>
+                        <dd>Payments run only in Stripe's test environment. Built for the Back-end Development course at IESB.</dd>
+                    </div>
+                </dl>
+                <div class="projeto-techs">
+                    <span>Python</span><span>Django</span><span>DRF</span><span>Stripe</span><span>Render</span>
+                </div>
+                <div class="projeto-botoes">
+                    <a href="https://vitrine-marketplace.onrender.com" target="_blank" rel="noopener noreferrer" class="btn-projeto principal" aria-label="Open the Vitrine Marketplace live demo">Live demo</a>
+                    <a href="https://github.com/fred-rose/vitrine-marketplace" target="_blank" rel="noopener noreferrer" class="btn-projeto secundario" aria-label="View the Vitrine Marketplace source code">View code</a>
+                </div>
+            </div>
+        </article>
+
+        <article data-tilt class="projeto-card" id="projeto-biblioteca">
+            <div class="projeto-imagem projeto-preview">
+                <img src="../assets/projetos/biblioteca-django.jpg" alt="Library System catalog with books, availability and loan registration." width="1280" height="800" loading="lazy" decoding="async">
+            </div>
+            <div class="projeto-conteudo">
+                <div class="projeto-topo">
+                    <span class="projeto-status">Academic project (IESB) · Individual</span>
+                    <span class="projeto-tipo">Back end</span>
+                </div>
+                <h3>Library System</h3>
+                <p>Catalog, member records, loans, returns, overdue tracking and a ranking of the most borrowed books.</p>
+                <dl class="projeto-detalhes">
+                    <div>
+                        <dt>What I built</dt>
+                        <dd>Relational modeling and transactions to keep the copy inventory consistent, with tests for business rules, permissions and concurrency.</dd>
+                    </div>
+                    <div>
+                        <dt>Current scope</dt>
+                        <dd>Runs locally with sample data; loans are registered by library staff.</dd>
+                    </div>
+                </dl>
+                <div class="projeto-techs">
+                    <span>Python</span><span>Django</span><span>SQLite</span><span>ORM</span>
+                </div>
+                <div class="projeto-botoes">
+                    <a href="https://github.com/fred-rose/iesb-biblioteca-django" target="_blank" rel="noopener noreferrer" class="btn-projeto principal" aria-label="View the Library System source code">View code</a>
+                </div>
+            </div>
+        </article>
+
+        <article data-tilt class="projeto-card" id="projeto-api">
+            <div class="projeto-imagem projeto-preview projeto-codigo" aria-hidden="true">
+                <pre><code><b>GET</b>  /api/tarefas/?prioridade=alta
+<i>Authorization: Token ••••••</i>
+
+<em>200 OK</em>  → only the user's own tasks
+
+<b>GET</b>  /api/tarefas/
+<em class="erro">401</em> → no token, no access</code></pre>
+            </div>
+            <div class="projeto-conteudo">
+                <div class="projeto-topo">
+                    <span class="projeto-status">Academic project (IESB) · Individual</span>
+                    <span class="projeto-tipo">REST API</span>
+                </div>
+                <h3>Task Management REST API</h3>
+                <p>API with task CRUD, priorities, due dates, filters and token authentication.</p>
+                <dl class="projeto-detalhes">
+                    <div>
+                        <dt>What I built</dt>
+                        <dd>The server sets the owner of each task and restricts queries and changes to the authenticated user. 8 automated tests passed.</dd>
+                    </div>
+                    <div>
+                        <dt>Current scope</dt>
+                        <dd>Runs locally, without public sign-up or pagination.</dd>
+                    </div>
+                </dl>
+                <div class="projeto-techs">
+                    <span>Python</span><span>Django REST Framework</span><span>SQLite</span>
+                </div>
+                <div class="projeto-botoes">
+                    <a href="https://github.com/fred-rose/Projeto-pratico-iesb-3" target="_blank" rel="noopener noreferrer" class="btn-projeto principal" aria-label="View the Task Management REST API source code">View code</a>
+                </div>
+            </div>
+        </article>
+
+        <article data-tilt class="projeto-card" id="projeto-docefluxo">
+            <div class="projeto-imagem projeto-preview">
+                <img src="../assets/projetos/docefluxo.jpg" alt="DoceFluxo screen with daily targets and packaging entry cards for each product." width="1280" height="800" loading="lazy" decoding="async">
+            </div>
+            <div class="projeto-conteudo">
+                <div class="projeto-topo">
+                    <span class="projeto-status">Prototype · Individual</span>
+                    <span class="projeto-tipo">Front end · Operations</span>
+                </div>
+                <h3>DoceFluxo</h3>
+                <p>Offline prototype for planning production and packaging at a candy factory that supplies four stores.</p>
+                <dl class="projeto-detalhes">
+                    <div>
+                        <dt>What I built</dt>
+                        <dd>Targets per product and day, quick production entries and rules such as “an empty field is not zero” and blocking packaging above what was produced. CSV export.</dd>
+                    </div>
+                    <div>
+                        <dt>Current scope</dt>
+                        <dd>Sample data saved in the browser; no back end or login.</dd>
+                    </div>
+                </dl>
+                <div class="projeto-techs">
+                    <span>JavaScript</span><span>HTML</span><span>CSS</span><span>localStorage</span>
+                </div>
+                <div class="projeto-botoes">
+                    <a href="https://github.com/fred-rose/projeto-loja-doces" target="_blank" rel="noopener noreferrer" class="btn-projeto principal" aria-label="View the DoceFluxo source code">View code</a>
+                </div>
+            </div>
+        </article>
+    </div>
+
+    <div class="fundamentos" aria-labelledby="fundamentos-titulo">
+        <h3 id="fundamentos-titulo" class="group-heading"><span class="status-dot" aria-hidden="true"></span>Where I started: interface fundamentals</h3>
+        <div class="fundamentos-lista">
+            <a href="https://github.com/fred-rose/agrodrone-tech" target="_blank" rel="noopener noreferrer">
+                <strong>AgroDrone Tech</strong>
+                <span>Academic prototype with a JavaScript service filter, carousels and a quote request modal. HTML, CSS, JavaScript and Bootstrap.</span>
+            </a>
+            <a href="https://github.com/fred-rose/projeto-interface-agro" target="_blank" rel="noopener noreferrer">
+                <strong>AgroBrasil</strong>
+                <span>Informational website with a gallery, tables and a form, using Grid, Flexbox and media queries. HTML and CSS.</span>
+            </a>
+        </div>
+    </div>
+</section>
+
+        <section id="sobre">
+    <div class="secao-cabecalho">
+        <span class="subtitulo">Get to know me</span>
+        <h2>About me</h2>
+    </div>
+
+    <div class="sobre-grid">
+        <div class="sobre-card principal">
+            <h3>Who I am</h3>
+            <p>
+                I'm a Systems Analysis and Development student at IESB in Brasília, Brazil. I enjoy
+                turning real processes — finance, sales, inventory, production — into applications
+                that work reliably.
+            </p>
+            <p>
+                That's why I pay close attention to business rules, data consistency and automated
+                testing, and I document every project on GitHub.
+            </p>
+        </div>
+
+        <div class="sobre-card">
+            <h3>What I'm looking for</h3>
+            <p>
+                An IT internship, preferably remote and in the afternoon (Brasília time, UTC−3), with
+                an interest in financial technology, software quality and teamwork.
+            </p>
+        </div>
+
+        <div class="sobre-card">
+            <h3>Education</h3>
+            <p>
+                <strong>Technology Degree in Systems Analysis and Development — IESB</strong><br>
+                2026 – 2028 (expected)
+            </p>
+            <p>
+                <strong>High school — SEB Brasília</strong><br>
+                Completed in January 2025
+            </p>
+            <p>Portuguese — Native · English — Intermediate</p>
+            <a href="../assets/documentos/resume-fred-rose-en.pdf" class="evidencia-link" download="resume-fred-rose-en.pdf">Download résumé (PDF) →</a>
+        </div>
+    </div>
+</section>
+
+<section id="tecnologias">
+    <div class="secao-cabecalho">
+        <span class="subtitulo">Used in my projects</span>
+        <h2>Tech stack</h2>
+        <p>Every technology listed here appears in at least one of the projects above. What I'm still learning is shown separately.</p>
+    </div>
+    <div class="stack-legend">
+        <span><i class="status-dot" aria-hidden="true"></i> Used in projects</span>
+        <span><i class="status-dot status-study" aria-hidden="true"></i> Currently learning</span>
+    </div>
+    <div class="stack-layout">
+        <article class="stack-panel stack-frontend" data-tilt>
+            <div class="stack-title"><span class="stack-code" aria-hidden="true">&lt;/&gt;</span><div><span class="stack-eyebrow">01 / Interface</span><h3>Front end</h3></div></div>
+            <div class="stack-used">
+                <div class="stack-tokens"><span>React</span><span>TypeScript</span><span>JavaScript</span><span>HTML</span><span>CSS</span><span>Tailwind CSS</span><span>Bootstrap</span></div>
+                <a class="evidencia-link" href="#projeto-vertice">In practice: Vértice Finance and DoceFluxo →</a>
+            </div>
+        </article>
+        <article class="stack-panel stack-tools" data-tilt>
+            <div class="stack-title"><span class="stack-code" aria-hidden="true">{ }</span><div><span class="stack-eyebrow">02 / Quality</span><h3>Testing and tools</h3></div></div>
+            <div class="stack-tokens"><span>Vitest</span><span>Playwright</span><span>Git</span><span>GitHub</span><span>Vite</span><span>Vercel</span><span>VS Code</span></div>
+            <p>Unit and end-to-end testing, debugging, technical documentation and version control.</p>
+        </article>
+        <article class="stack-panel stack-backend" data-tilt>
+            <div class="stack-title"><span class="stack-code" aria-hidden="true">→_</span><div><span class="stack-eyebrow">03 / Server</span><h3>Back end</h3></div></div>
+            <div class="stack-tokens"><span>Python</span><span>Django</span><span>Django REST Framework</span><span>REST API</span></div>
+            <a class="evidencia-link" href="#projeto-vitrine">In practice: Vitrine, Library System and Task API →</a>
+        </article>
+        <article class="stack-panel stack-database" data-tilt>
+            <div class="stack-title"><span class="stack-code" aria-hidden="true">[::]</span><div><span class="stack-eyebrow">04 / Data</span><h3>Databases</h3></div></div>
+            <div class="stack-tokens"><span>SQL</span><span>SQLite</span><span>IndexedDB</span><span>Relational modeling</span></div>
+            <div class="stack-study-line"><span class="learning-label">Currently learning</span><p>MySQL <span aria-hidden="true">/</span> PostgreSQL</p></div>
+        </article>
+    </div>
+</section>
+
+        <section id="contato">
+    <div class="secao-cabecalho">
+        <span class="subtitulo">Let's talk</span>
+        <h2>Contact</h2>
+        <p>
+            I'm open to internship opportunities and to connecting with people in tech.
+            Reach out through any of the channels below.
+        </p>
+    </div>
+
+    <div class="contato-container">
+        <div class="contato-card">
+            <div class="contato-icone" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg></div>
+            <h3>Email</h3>
+            <p>pato.p.rose@gmail.com</p>
+            <button type="button" class="contato-link" data-copy-email hidden>
+                Copy email
+            </button>
+        </div>
+
+        <div class="contato-card">
+            <div class="contato-icone" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="m8 8-4 4 4 4"/><path d="m16 8 4 4-4 4"/><path d="m13.5 5-3 14"/></svg></div>
+            <h3>GitHub</h3>
+            <p>github.com/fred-rose</p>
+            <a href="https://github.com/fred-rose" target="_blank" rel="noopener noreferrer" class="contato-link">
+                View GitHub
+            </a>
+        </div>
+
+        <div class="contato-card">
+            <div class="contato-icone" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M20 11.5a8 8 0 0 1-11.6 7.1L4 20l1.4-4.2A8 8 0 1 1 20 11.5Z"/></svg></div>
+            <h3>WhatsApp</h3>
+            <p>Available for professional contact</p>
+            <a href="https://wa.me/5561999647075" target="_blank" rel="noopener noreferrer" class="contato-link">
+                Message on WhatsApp
+            </a>
+        </div>
+
+        <div class="contato-card">
+            <div class="contato-icone" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7"/><path d="M3 12.5h18"/></svg></div>
+            <h3>LinkedIn</h3>
+            <p>Open to professional opportunities</p>
+            <a href="https://www.linkedin.com/in/fred-rose-a3b5451b2/" target="_blank" rel="noopener noreferrer" class="contato-link">
+                View LinkedIn
+            </a>
+        </div>
+    </div>
+</section>
+
+    </main>
+
+    <footer class="footer">
+    <div class="footer-container">
+        <div class="footer-brand">
+            <a href="#inicio" class="footer-logo">Fred Rose<span>.</span></a>
+
+            <p>
+                Systems Analysis and Development student at IESB,
+                building web applications with React, TypeScript, Python and Django.
+            </p>
+
+            <div class="footer-social">
+                <button type="button" data-copy-email aria-label="Copy email" hidden>Email</button>
+                <a href="https://github.com/fred-rose" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a href="https://wa.me/5561999647075" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            </div>
+        </div>
+
+        <div class="footer-coluna">
+            <h3>Navigation</h3>
+
+            <a href="#inicio">Home</a>
+            <a href="#projetos">Projects</a>
+            <a href="#sobre">About me</a>
+            <a href="#tecnologias">Tech stack</a>
+            <a href="#contato">Contact</a>
+        </div>
+
+        <div class="footer-coluna">
+            <h3>Résumé</h3>
+
+            <a href="../assets/documentos/resume-fred-rose-en.pdf" download="resume-fred-rose-en.pdf">
+                Download PDF
+            </a>
+            <a href="../assets/documentos/resume-fred-rose-en-ats.pdf" download="resume-fred-rose-en-ats.pdf">
+                ATS version (plain text)
+            </a>
+            <a href="../" hreflang="pt-BR" lang="pt-BR">Versão em português</a>
+        </div>
+
+        <div class="footer-coluna">
+            <h3>Contact</h3>
+
+            <p>Brasília, Brazil</p>
+            <p>pato.p.rose@gmail.com</p>
+            <p>GitHub: @fred-rose</p>
+            <p><a href="https://www.linkedin.com/in/fred-rose-a3b5451b2/" target="_blank" rel="noopener noreferrer">LinkedIn</a></p>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <p>© 2026 Fred Rose. All rights reserved.</p>
+
+        <a href="#inicio">
+            Back to top ↑
+        </a>
+    </div>
+</footer>
+
+    <button type="button" class="voltar-topo" id="voltar-topo" aria-label="Back to top">
+    ↑
+</button>
+<div class="feedback-toast" id="feedback-toast" role="status" aria-live="polite" aria-atomic="true"></div>
+<script src="../script.js" defer></script>
+</body>
+</html>

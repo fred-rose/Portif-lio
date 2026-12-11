@@ -17,10 +17,13 @@ for (const candidate of playwrightCandidates) {
 if (!chromium) throw new Error('Playwright não encontrado. Defina PLAYWRIGHT_MODULE com o caminho do módulo.');
 
 const root = path.resolve(__dirname, '..');
-const source = path.join(__dirname, 'curriculo.html');
+const ptRequired = ['Fred Rose', 'Vértice Finance', 'Sistema de Biblioteca', 'API REST de Tarefas', 'Estágio em TI'];
+const enRequired = ['Fred Rose', 'Vértice Finance', 'Library System', 'Task Management REST API', 'IT Internship', '679 unit tests', 'English — Intermediate'];
 const outputs = [
-    { name: 'principal', file: 'curriculo-fred-rose.pdf', ats: false },
-    { name: 'ats', file: 'curriculo-fred-rose-ats.pdf', ats: true }
+    { name: 'principal', source: 'curriculo.html', file: 'curriculo-fred-rose.pdf', ats: false, required: ptRequired },
+    { name: 'ats', source: 'curriculo.html', file: 'curriculo-fred-rose-ats.pdf', ats: true, required: ptRequired },
+    { name: 'en', source: 'resume-en.html', file: 'resume-fred-rose-en.pdf', ats: false, required: enRequired },
+    { name: 'en-ats', source: 'resume-en.html', file: 'resume-fred-rose-en-ats.pdf', ats: true, required: enRequired }
 ];
 
 (async () => {
@@ -31,7 +34,7 @@ const outputs = [
             const page = await browser.newPage({ viewport: { width: 711, height: 1055 } });
             const errors = [];
             page.on('pageerror', error => errors.push(error.message));
-            await page.goto(pathToFileURL(source).href, { waitUntil: 'load' });
+            await page.goto(pathToFileURL(path.join(__dirname, output.source)).href, { waitUntil: 'load' });
             if (output.ats) await page.evaluate(() => document.body.classList.add('ats'));
             await page.emulateMedia({ media: 'print' });
             await page.evaluate(() => document.fonts.ready);
@@ -44,10 +47,10 @@ const outputs = [
             }));
             assert.equal(metrics.overflow, false, `${output.name}: overflow horizontal`);
             assert.deepEqual(errors, [], `${output.name}: erro no documento`);
-            for (const required of ['Fred Rose', 'Vértice Finance', 'Sistema de Biblioteca', 'API REST de Tarefas', 'Estágio em TI']) {
+            for (const required of output.required) {
                 assert.ok(metrics.text.includes(required), `${output.name}: conteúdo ausente: ${required}`);
             }
-            for (const forbidden of ['Desenvolvedor Full Stack Júnior', 'Portfólio — Em desenvolvimento', 'Entregador', 'Delivery Driver']) {
+            for (const forbidden of ['Desenvolvedor Full Stack Júnior', 'Portfólio — Em desenvolvimento', 'Entregador', 'Delivery Driver', 'Junior Developer', 'Desenvolvedor Júnior']) {
                 assert.ok(!metrics.text.includes(forbidden), `${output.name}: conteúdo antigo: ${forbidden}`);
             }
             const destination = path.join(root, 'assets', 'documentos', output.file);
