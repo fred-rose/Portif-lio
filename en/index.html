@@ -67,16 +67,14 @@
         <section id="inicio" class="hero">
     <div class="hero-backdrop" aria-hidden="true" data-depth="0.025"></div>
     <div class="hero-conteudo">
-        <span class="tag">Open to internships</span>
-
-        <h2><span class="hero-saudacao">Hi, I'm</span>Fred Rose<span class="hero-ponto">.</span></h2>
+        <h2>Fred Rose<span class="hero-ponto">.</span></h2>
         <p class="hero-nome-completo">Frederico Frassetto de Almeida Rose</p>
         <h3 class="texto-digitado">Systems development and software quality</h3>
 
         <p>
             Systems Analysis and Development student at IESB in Brasília, Brazil. I build web
-            applications with React, TypeScript, Python and Django, with a focus on business rules,
-            data and automated testing.
+            applications with React, TypeScript, Python and Django, and I write automated tests
+            to confirm the business rules actually work.
         </p>
 
         <div class="botoes-hero">
@@ -84,7 +82,7 @@
             <a href="../assets/documentos/resume-fred-rose-en.pdf" class="btn btn-secundario" download="resume-fred-rose-en.pdf">Download résumé</a>
         </div>
         <div class="hero-explorar">
-            <a href="#projetos" class="explore-link"><span aria-hidden="true">↓</span> Explore my projects</a>
+            <p class="hero-status"><i aria-hidden="true"></i>Open to remote internships, ideally in the afternoon (UTC−3)</p>
             <button class="motion-toggle" type="button" id="motion-toggle" aria-pressed="false" hidden>Pause animations</button>
         </div>
     </div>
@@ -97,8 +95,27 @@
                 <img src="../assets/imagens/minha-foto.jpeg" alt="Photo of Fred Rose" width="960" height="1280" fetchpriority="high" decoding="async">
             </div>
         </div>
-        <span class="visual-note visual-note-top" data-depth="0.12" aria-hidden="true"><b>&lt;/&gt;</b> React · Django · Testing</span>
-        <span class="visual-note visual-note-bottom" data-depth="0.15" aria-hidden="true"><i></i> Brasília, Brazil · Remote</span>
+        <section class="hero-checks" aria-labelledby="hero-checks-titulo" data-depth="0.12">
+            <h3 id="hero-checks-titulo">Tests passed in validation</h3>
+            <ul>
+                <li>
+                    <a href="#projeto-vertice">
+                        <svg class="check-icone" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"/></svg>
+                        <span class="check-projeto">Vértice Finance</span>
+                        <span class="check-resultado">679 unit and 9 E2E</span>
+                        <span class="check-ferramenta">Vitest and Playwright</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#projeto-api">
+                        <svg class="check-icone" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"/></svg>
+                        <span class="check-projeto">Task Management REST API</span>
+                        <span class="check-resultado">8 automated</span>
+                        <span class="check-ferramenta">Django REST Framework</span>
+                    </a>
+                </li>
+            </ul>
+        </section>
     </div>
 </section>
 

@@ -1,0 +1,6 @@
+# Ferramentas e documentação do repositório: não precisam ficar públicas no site.
+tools/
+docs/
+resume/
+.agents/
+README.md

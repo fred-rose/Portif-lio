@@ -167,7 +167,7 @@ async function instrument(page) {
         assert.equal(await mobile.locator('canvas').count(), 0);
         assert.equal(await mobile.evaluate(() => performance.getEntriesByType('resource').some(entry => entry.name.includes('/vendor/three/'))), false, 'Mobile skips Three download');
         await mobile.screenshot({ path: path.join(output, 'mobile-hero.png'), fullPage: false });
-        for (const control of ['.motion-toggle', '.explore-link']) {
+        for (const control of ['.motion-toggle', '.lang-switch a:first-child', '.hero-checks a >> nth=0']) {
             assert.ok((await mobile.locator(control).boundingBox()).height >= 44, 'Touch controls have room for a finger');
         }
         await mobile.locator('#menu-btn').tap();
