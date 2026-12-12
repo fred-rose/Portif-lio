@@ -152,10 +152,10 @@ button.motion-toggle:disabled { cursor: default; }
     border: 1px solid var(--borda); background: linear-gradient(140deg, rgba(24, 37, 57, .78), rgba(5, 10, 24, .92));
     box-shadow: 0 20px 50px -28px rgba(0,0,0,.7), 0 1px 0 rgba(255,255,255,.035) inset;
 }
-.stack-frontend { grid-column: span 7; }
-.stack-tools { grid-column: span 5; }
-.stack-backend { grid-column: span 5; }
-.stack-database { grid-column: span 7; }
+.stack-large { grid-column: span 6; }
+.stack-tools { grid-column: span 5; grid-row: span 2; }
+.stack-database { grid-column: span 4; grid-row: span 2; }
+.stack-mini { grid-column: span 3; }
 .stack-concepts { grid-column: 1 / -1; display: flex; gap: 32px; align-items: center; }
 .stack-concepts > div { flex: 0 0 210px; }
 .stack-concepts .evidencia-link { margin: 0; flex-shrink: 0; }
@@ -184,6 +184,19 @@ button.motion-toggle:disabled { cursor: default; }
 .stack-study-line { margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--borda); }
 .stack-study-line p { margin-top: 5px; }
 .stack-study-line p span { color: #64748b; margin: 0 10px; }
+
+/* Bento: dois cartões grandes (front-end e back-end); o resto é menor. Sem inclinação nem brilho de cursor. */
+.stack-panel:is(:hover, :focus-within) { border-color: rgba(148, 181, 208, .42); }
+.stack-large { display: flex; flex-direction: column; min-height: 320px; padding: 38px; }
+.stack-large h3 { font-size: clamp(26px, 2.6vw, 34px); }
+.stack-large .stack-tokens { margin-top: 8px; }
+.stack-large .stack-tokens span { padding: 9px 15px; font-size: 15px; }
+.stack-large .evidencia-link { display: inline-flex; align-items: center; min-height: 44px; margin-top: auto; align-self: flex-start; }
+.stack-large .stack-tokens { margin-bottom: 20px; }
+.stack-tools > p { margin-top: 18px; }
+.stack-mini { display: flex; flex-direction: column; justify-content: center; gap: 8px; padding: 20px 24px; border-color: rgba(167, 139, 250, .2); }
+.stack-mini .learning-label { display: inline-flex; align-items: center; gap: 8px; }
+.stack-mini h3 { margin: 0; font-size: 20px; }
 .tool-list { display: grid; gap: 20px; }
 .tool-list dt { font-weight: 600; color: #e2e8f0; font-size: 15px; margin-bottom: 5px; }
 .inline-study { font-size: 10px; color: var(--study); margin-left: 8px; font-weight: 500; }
@@ -221,6 +234,18 @@ button.motion-toggle:disabled { cursor: default; }
 .projeto-topo { transform: translateZ(10px); }
 .projeto-card .projeto-botoes { transform: translateZ(15px); }
 .projeto-card::before { border-radius: inherit; }
+
+/* Spotlight só na borda: anel de 2px aceso perto do cursor (alcance de 420px, para cards altos). Usa --shine-x/--shine-y, já gravadas por initProjectTilt,
+   que só roda com ponteiro fino, largura > 650 px e movimento ligado (sem pausa e sem prefers-reduced-motion). */
+.projeto-card[data-tilt]::after {
+    inset: -1px; padding: 2px; border-radius: inherit;
+    background: radial-gradient(420px circle at var(--shine-x) var(--shine-y), rgba(125, 211, 252, .95), rgba(125, 211, 252, .28) 45%, transparent 100%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    mask-composite: exclude;
+}
+.projeto-card:has(:focus-visible) { border-color: rgba(125, 211, 252, .6); }
 .projeto-card p, .projeto-detalhes { position: relative; }
 
 .reveal-pending { opacity: 0; translate: 0 20px; }
@@ -287,10 +312,20 @@ button.motion-toggle:disabled { cursor: default; }
 @media (max-width: 850px) {
     .timeline::after { left: 10px; }
     .stack-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-    .stack-frontend, .stack-tools, .stack-backend, .stack-database { grid-column: span 1; }
+    .stack-large { grid-column: 1 / -1; min-height: 0; padding: 30px; }
+    .stack-tools, .stack-database { grid-row: auto; }
+    .stack-tools, .stack-database, .stack-mini { grid-column: span 1; }
     .stack-panel h3 { font-size: 22px; }
     .stack-title { flex-wrap: wrap; }
     .learning-path { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 1100px) and (min-width: 851px) {
+    .stack-tools, .stack-database { grid-row: auto; }
+    .stack-tools, .stack-database, .stack-mini { grid-column: span 6; }
+    .stack-large { min-height: 0; padding: 30px; }
+}
+@media (max-width: 380px) {
+    .stack-mini { grid-column: 1 / -1; }
 }
 @media (max-width: 650px) {
     #inicio { padding-top: 46px; padding-bottom: 46px; }
@@ -304,8 +339,12 @@ button.motion-toggle:disabled { cursor: default; }
     .visual-note { font-size: 10px; padding: 10px 12px; }
     .visual-note-top { top: 0; right: 0; }
     .visual-note-bottom { bottom: 0; }
-    .stack-layout { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+    .stack-layout { gap: 18px; }
+    .stack-tools, .stack-database { grid-column: 1 / -1; }
     .stack-panel { padding: 24px; }
+    .stack-large { padding: 24px; }
+    .stack-mini { padding: 16px 18px; }
+    .stack-mini h3 { font-size: 18px; }
     .stack-title { flex-wrap: nowrap; }
     .stack-concepts { display: block; }
     .stack-concepts > p { margin: 18px 0 10px; }
