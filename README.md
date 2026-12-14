@@ -23,6 +23,11 @@ O site apresenta os projetos que desenvolvi sozinho, as tecnologias que uso em c
 - Camada visual opcional em Three.js/WebGL2 ao redor da foto. Ela só carrega no desktop, com movimento permitido e sem economia de dados. Sem ela, o site continua completo.
 - Respeita `prefers-reduced-motion`, tem botão para pausar animações, navegação por teclado e link para pular ao conteúdo.
 - Fontes e bibliotecas locais: a página não faz requisições externas.
+- Capturas dos projetos em AVIF e WebP, em dois tamanhos, com o JPG original como reserva.
+- Vídeos curtos do Vértice Finance e do Vitrine Marketplace, gravados só com os dados de demonstração de cada projeto (sem dados pessoais) e com a legenda "Dados de demonstração" visível. O vídeo do Vitrine para no carrinho, antes do pagamento. Cada card lista os passos mostrados no vídeo.
+  - O arquivo só é baixado quando o vídeo vai tocar. Toca sozinho uma vez, sem repetir, com pelo menos 50% do vídeo na tela, no desktop e no tablet (a partir de 768 px), com movimento ligado e sem economia de dados.
+  - No celular, com movimento reduzido, com economia de dados ou com as animações pausadas, fica a imagem e o vídeo só toca pelo botão.
+  - MP4 (H.264) em todos os navegadores; o Vitrine também tem WebM (AV1), usado só onde o navegador decodifica AV1, porque sai 22% menor com a mesma qualidade.
 
 ## Executar localmente
 
@@ -40,9 +45,20 @@ Com o Playwright disponível no ambiente:
 node tools/verify.cjs
 ```
 
-Para verificar a versão em inglês, defina `PAGE_PATH=/en/` antes do comando.
+Para verificar a versão em inglês, defina `PAGE_PATH=/en/` antes do comando. No PowerShell:
 
-O script verifica layout em 12 larguras (de 320 a 1920 px), menu, âncoras, movimento reduzido, fallback sem WebGL, sem JavaScript, links dos projetos e ausência de erros no console. Detalhes em `docs/`.
+```text
+$env:PAGE_PATH = "/"; node tools/verify.cjs
+$env:PAGE_PATH = "/en/"; node tools/verify.cjs
+```
+
+O `verify.cjs` verifica layout em 12 larguras (de 320 a 1920 px), menu, âncoras, movimento reduzido, fallback sem WebGL, sem JavaScript, links dos projetos, os vídeos de demonstração (autoplay, pausa, legenda, celular, tablet) e ausência de erros no console. Ao final ele roda o `tools/verify-final.cjs`, com os casos de regressão: e-mail, teclado, pausa manual, economia de dados (sem 3D e sem vídeo), nós opcionais ausentes, falha de importação dos módulos e ciclo de vida da página. Detalhes em `docs/`.
+
+Critérios de sucesso de cada mudança:
+
+- `verify.cjs` e `verify-final.cjs` passam com `PAGE_PATH=/` e `PAGE_PATH=/en/`.
+- Sem rolagem lateral e sem erro no console em 320, 390, 768, 1280 e 1920 px.
+- Peso da página inteira: até 300 KB no celular e até 480 KB no desktop sem os vídeos; LCP e CLS sem piorar.
 
 ## Currículo
 

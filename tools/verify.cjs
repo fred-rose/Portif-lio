@@ -137,9 +137,29 @@ async function instrument(page) {
         }
         assert.ok(idle, 'Offscreen scene and settled pointer must sleep within 6 seconds');
         assert.equal(await page.evaluate(() => window.__renders), offscreenRenders, 'Offscreen scene must not draw while the pointer settles');
+        // Vídeo de demonstração: toca sozinho uma vez no desktop, pausa no botão, na pausa geral e fora da tela.
+        const videoState = () => page.evaluate(() => { const v = document.querySelector('#projeto-vertice video'); return v ? { paused: v.paused, time: v.currentTime } : null; });
+        await page.locator('#projeto-vertice .projeto-preview').evaluate(element => element.scrollIntoView({ behavior: 'instant', block: 'center' }));
+        await page.waitForFunction(() => { const v = document.querySelector('#projeto-vertice video'); return v && !v.paused && v.currentTime > 0; }, null, { timeout: 10000 });
+        assert.equal(await page.locator('#projeto-vertice video').evaluate(v => v.loop), false, 'Demo video plays once, without loop');
+        await page.locator('#projeto-vertice .demo-toggle').click();
+        assert.equal((await videoState()).paused, true, 'Video button pauses the demo');
+        await page.locator('#projeto-vertice .demo-toggle').click();
+        await page.waitForFunction(() => !document.querySelector('#projeto-vertice video').paused);
+        await page.locator('#motion-toggle').evaluate(button => button.click());
+        assert.equal((await videoState()).paused, true, 'Pause animations also pauses the demo video');
+        await page.locator('#motion-toggle').evaluate(button => button.click());
+        assert.equal(await page.locator('#projeto-vertice .demo-legenda').isVisible(), true, 'Demo data caption is visible');
+        assert.equal(await page.locator('#projeto-vertice .demo-passos li').count(), 4, 'Video steps are listed');
+        await page.locator('#projeto-vitrine .projeto-preview').evaluate(element => element.scrollIntoView({ behavior: 'instant', block: 'center' }));
+        await page.waitForFunction(() => { const v = document.querySelector('#projeto-vitrine video'); return v && !v.paused && v.currentTime > 0; }, null, { timeout: 10000 });
+        const vitrineSource = await page.locator('#projeto-vitrine video').evaluate(v => ({ src: v.currentSrc, av1: Boolean(v.canPlayType('video/webm; codecs="av01.0.04M.08"')) }));
+        assert.ok(vitrineSource.src.endsWith(vitrineSource.av1 ? '.webm' : '.mp4'), 'Vitrine uses WebM only where AV1 decodes');
+        console.log(`Demo video: autoplay once / button / global pause / caption / steps / ${vitrineSource.av1 ? 'WebM' : 'MP4'} source: PASS`);
         await page.locator('#tecnologias').evaluate(element => element.scrollIntoView({ behavior: 'instant', block: 'start' }));
         await page.waitForTimeout(900);
         await page.screenshot({ path: path.join(output, 'desktop-technologies.png') });
+        assert.equal((await videoState()).paused, true, 'Offscreen demo video pauses');
 
         await page.emulateMedia({ reducedMotion: 'reduce' });
         await page.waitForTimeout(150);
@@ -151,6 +171,10 @@ async function instrument(page) {
         await page.reload();
         await page.waitForTimeout(350);
         assert.equal(await page.locator('canvas').count(), 0);
+        await page.locator('#projeto-vertice .projeto-preview').evaluate(element => element.scrollIntoView({ behavior: 'instant', block: 'center' }));
+        await page.waitForTimeout(700);
+        assert.equal(await page.locator('video').count(), 0, 'Reduced motion does not autoplay or download the video');
+        await page.evaluate(() => window.scrollTo(0, 0));
         assert.equal(await page.locator('#motion-toggle').isDisabled(), true);
         await page.emulateMedia({ reducedMotion: 'no-preference' });
         await page.locator('#inicio').scrollIntoViewIfNeeded();
@@ -170,6 +194,14 @@ async function instrument(page) {
         for (const control of ['.motion-toggle', '.lang-switch a:first-child', '.hero-checks a >> nth=0']) {
             assert.ok((await mobile.locator(control).boundingBox()).height >= 44, 'Touch controls have room for a finger');
         }
+        await mobile.locator('#projeto-vertice .projeto-preview').evaluate(element => element.scrollIntoView({ behavior: 'instant', block: 'center' }));
+        await mobile.waitForTimeout(700);
+        assert.equal(await mobile.locator('video').count(), 0, 'Mobile shows the still image without autoplay');
+        assert.equal(await mobile.evaluate(() => performance.getEntriesByType('resource').some(entry => /\.(mp4|webm)$/.test(entry.name))), false, 'Mobile skips the video download');
+        assert.ok((await mobile.locator('#projeto-vertice .demo-toggle').boundingBox()).height >= 44, 'Video button has room for a finger');
+        await mobile.locator('#projeto-vertice .demo-toggle').tap();
+        await mobile.waitForFunction(() => { const v = document.querySelector('#projeto-vertice video'); return v && !v.paused; }, null, { timeout: 10000 });
+        await mobile.evaluate(() => window.scrollTo(0, 0));
         await mobile.locator('#menu-btn').tap();
         await mobile.locator('#menu a[href="#tecnologias"]').tap();
         assert.equal(await mobile.locator('#menu').isVisible(), false, 'Touch selection closes the menu');
@@ -182,7 +214,19 @@ async function instrument(page) {
         await tablet.locator('.hero-visual').scrollIntoViewIfNeeded();
         await tablet.waitForSelector('#hero-scene[data-quality="economy"] canvas');
         assert.ok(await tablet.locator('canvas').evaluate(canvas => canvas.width <= canvas.clientWidth + 1));
-        console.log('Touch mobile: no WebGL download; tablet: economy DPR 1. PASS');
+        // Tablet de toque (>= 768 px) toca o vídeo sozinho; celular deitado não.
+        const touchTablet = await browser.newPage({ viewport: { width: 820, height: 1180 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 });
+        watch(touchTablet);
+        await touchTablet.goto(url);
+        await touchTablet.locator('#projeto-vertice .projeto-preview').evaluate(element => element.scrollIntoView({ behavior: 'instant', block: 'center' }));
+        await touchTablet.waitForFunction(() => { const v = document.querySelector('#projeto-vertice video'); return v && !v.paused; }, null, { timeout: 10000 });
+        const landscape = await browser.newPage({ viewport: { width: 844, height: 390 }, isMobile: true, hasTouch: true, deviceScaleFactor: 3 });
+        watch(landscape);
+        await landscape.goto(url);
+        await landscape.locator('#projeto-vertice .projeto-preview').evaluate(element => element.scrollIntoView({ behavior: 'instant', block: 'center' }));
+        await landscape.waitForTimeout(800);
+        assert.equal(await landscape.locator('video').count(), 0, 'Landscape phone does not autoplay the video');
+        console.log('Touch mobile: no WebGL download; tablet: economy DPR 1; touch tablet autoplays video, landscape phone does not. PASS');
 
         const noJs = await browser.newPage({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
         watch(noJs); await noJs.goto(url);

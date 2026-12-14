@@ -2,7 +2,8 @@ const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
 
 function initScrollAnimations(runtime) {
     if (typeof IntersectionObserver !== "function") return;
-    const selectors = ".secao-cabecalho, .sobre-card, .servico-card, .learning-path, .stack-panel, .curriculo-card, .curriculo-box, .timeline-item, .projeto-card, .contato-card";
+    // Só os cabeçalhos de seção entram com fade; os cards já aparecem prontos.
+    const selectors = ".secao-cabecalho";
     const elements = [...document.querySelectorAll(selectors)];
     const pending = new Set();
     const observer = new IntersectionObserver(entries => {

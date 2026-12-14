@@ -9,7 +9,7 @@ try {
     const config = JSON.parse(fs.readFileSync(path.join(root, 'vercel.json'), 'utf8'));
     for (const rule of config.headers || []) for (const { key, value } of rule.headers) headers[key] = value;
 } catch { /* Sem vercel.json: servidor sem cabeçalhos extras. */ }
-const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png', '.pdf': 'application/pdf', '.woff2': 'font/woff2' };
+const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png', '.avif': 'image/avif', '.webp': 'image/webp', '.mp4': 'video/mp4', '.webm': 'video/webm', '.pdf': 'application/pdf', '.woff2': 'font/woff2' };
 http.createServer((req, res) => {
     let file;
     try {

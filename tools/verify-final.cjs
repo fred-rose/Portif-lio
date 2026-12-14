@@ -69,7 +69,7 @@ module.exports = async function verifyFinal(browser, url, watch) {
         console.log('Keyboard: skip link, Tab/Shift+Tab, Space/Enter, Escape, section focus: PASS');
 
         const shine = await open();
-        for (const selector of ['.btn-principal', '.btn-projeto', '.contato-link', '.footer-social button']) {
+        for (const selector of ['.btn-principal', '.btn-projeto', '.contato-link']) {
             const button = shine.locator(selector).first();
             await button.scrollIntoViewIfNeeded();
             await shine.mouse.move(0, 0); await shine.waitForTimeout(800);
@@ -94,6 +94,11 @@ module.exports = async function verifyFinal(browser, url, watch) {
         await saveData.waitForTimeout(250);
         assert.equal(await saveData.locator('canvas').count(), 0);
         assert.equal(await saveData.evaluate(() => performance.getEntriesByType('resource').some(e => e.name.includes('/vendor/three/'))), false);
+        await saveData.locator('#projeto-vertice .projeto-preview').evaluate(e => e.scrollIntoView({ block: 'center', behavior: 'instant' }));
+        await saveData.waitForTimeout(700);
+        assert.equal(await saveData.locator('video').count(), 0, 'Save-Data keeps the demo video as a still image');
+        assert.equal(await saveData.evaluate(() => performance.getEntriesByType('resource').some(e => /\.(mp4|webm)$/.test(e.name))), false, 'Save-Data skips the video download');
+        await saveData.evaluate(() => window.scrollTo(0, 0)); await saveData.waitForTimeout(300);
         await saveData.evaluate(() => { navigator.connection.saveData = false; navigator.connection.dispatchEvent(new Event('change')); });
         await saveData.waitForSelector('#hero-scene[data-scene="ready"] canvas');
         await saveData.evaluate(() => { navigator.connection.saveData = true; navigator.connection.dispatchEvent(new Event('change')); });

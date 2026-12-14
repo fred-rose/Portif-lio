@@ -92,7 +92,11 @@
         <div class="portrait-orbit" aria-hidden="true" data-depth="0.055"><i></i><i></i><i></i></div>
         <div class="portrait-plane" data-depth="0.09">
             <div class="foto-card">
-                <img src="assets/imagens/minha-foto.jpeg" alt="Foto de Fred Rose" width="960" height="1280" fetchpriority="high" decoding="async">
+                <picture>
+                    <source type="image/avif" srcset="assets/imagens/minha-foto-480.avif 480w, assets/imagens/minha-foto-960.avif 960w" sizes="(max-width: 650px) 210px, 350px">
+                    <source type="image/webp" srcset="assets/imagens/minha-foto-480.webp 480w, assets/imagens/minha-foto-960.webp 960w" sizes="(max-width: 650px) 210px, 350px">
+                    <img src="assets/imagens/minha-foto.jpeg" alt="Foto de Fred Rose" width="960" height="1280" fetchpriority="high" decoding="async">
+                </picture>
             </div>
         </div>
         <section class="hero-checks" aria-labelledby="hero-checks-titulo" data-depth="0.12">
@@ -129,16 +133,27 @@
     <div class="projetos-grid">
         <article data-tilt class="projeto-card destaque" id="projeto-vertice">
             <div class="projeto-imagem projeto-preview">
-                <img src="assets/projetos/vertice-finance.jpg" alt="Tela de visão geral do Vértice Finance, com saldo, receitas, despesas e gráfico de tendência." width="1280" height="800" loading="lazy" decoding="async">
-                <span>Projeto em destaque</span>
+                <picture>
+                    <source type="image/avif" srcset="assets/projetos/vertice-finance-640.avif 640w, assets/projetos/vertice-finance-1120.avif 1120w" sizes="(max-width: 850px) 100vw, 46vw">
+                    <source type="image/webp" srcset="assets/projetos/vertice-finance-640.webp 640w, assets/projetos/vertice-finance-1120.webp 1120w" sizes="(max-width: 850px) 100vw, 46vw">
+                    <img src="assets/projetos/vertice-finance.jpg" alt="Visão geral do Vértice Finance com dados de demonstração: saldo do mês, entradas, saídas, alertas e gráficos." width="1280" height="800" loading="lazy" decoding="async">
+                </picture>
+                <span class="demo-legenda">Dados de demonstração</span>
+                <button type="button" class="demo-toggle" data-video="assets/projetos/vertice-demo.mp4" data-duracao="10 s" data-projeto="Vértice Finance" hidden>Ver vídeo · 10 s</button>
             </div>
             <div class="projeto-conteudo">
-                <div class="projeto-topo">
-                    <span class="projeto-status">Projeto pessoal · Individual</span>
-                    <span class="projeto-tipo">Front-end · Dados</span>
-                </div>
+                <p class="projeto-meta"><span>Projeto pessoal · Individual</span><span>Front-end · Dados</span></p>
                 <h3>Vértice Finance</h3>
                 <p>Aplicação de finanças pessoais com dashboards interativos, análise de receitas e despesas, orçamentos, metas e projeções.</p>
+                <div class="demo-passos">
+                    <p>Vídeo e imagem usam dados de demonstração gerados pelo próprio projeto, sem dados pessoais. No vídeo:</p>
+                    <ol role="list">
+                        <li>Escolhe a planilha de demonstração</li>
+                        <li>Relaciona as colunas e confere a prévia: 54 linhas, 0 com erro</li>
+                        <li>Importa as 54 transações</li>
+                        <li>Mostra a visão geral: saldo do mês, alertas e gráficos</li>
+                    </ol>
+                </div>
                 <dl class="projeto-detalhes">
                     <div>
                         <dt>O que foi construído</dt>
@@ -148,11 +163,8 @@
                         <dt>Decisões técnicas</dt>
                         <dd>Cálculos financeiros em centavos inteiros para evitar erros de arredondamento. 679 testes unitários e 9 E2E aprovados na validação com Vitest e Playwright.</dd>
                     </div>
-                    <div>
-                        <dt>Escopo da versão</dt>
-                        <dd>Dados ficam no navegador: sem backend, login ou integração bancária.</dd>
-                    </div>
                 </dl>
+                <p class="projeto-escopo"><strong>Escopo da versão:</strong> Dados ficam no navegador: sem backend, login ou integração bancária.</p>
                 <div class="projeto-techs">
                     <span>React</span><span>TypeScript</span><span>Vite</span><span>Tailwind CSS</span><span>Vitest</span><span>Playwright</span>
                 </div>
@@ -165,25 +177,34 @@
 
         <article data-tilt class="projeto-card" id="projeto-vitrine">
             <div class="projeto-imagem projeto-preview">
-                <img src="assets/projetos/vitrine-marketplace.jpg" alt="Catálogo do Vitrine Marketplace com banner e lista de produtos filtrável." width="1280" height="800" loading="lazy" decoding="async">
+                <picture>
+                    <source type="image/avif" srcset="assets/projetos/vitrine-marketplace-640.avif 640w, assets/projetos/vitrine-marketplace-1120.avif 1120w" sizes="(max-width: 850px) 100vw, 46vw">
+                    <source type="image/webp" srcset="assets/projetos/vitrine-marketplace-640.webp 640w, assets/projetos/vitrine-marketplace-1120.webp 1120w" sizes="(max-width: 850px) 100vw, 46vw">
+                    <img src="assets/projetos/vitrine-marketplace.jpg" alt="Página inicial do Vitrine Marketplace com banner, filtros de categoria e preço e a lista de produtos de demonstração." width="1280" height="800" loading="lazy" decoding="async">
+                </picture>
+                <span class="demo-legenda">Dados de demonstração</span>
+                <button type="button" class="demo-toggle" data-video="assets/projetos/vitrine-demo.mp4" data-video-webm="assets/projetos/vitrine-demo.webm" data-duracao="11 s" data-projeto="Vitrine Marketplace" hidden>Ver vídeo · 11 s</button>
             </div>
             <div class="projeto-conteudo">
-                <div class="projeto-topo">
-                    <span class="projeto-status">Acadêmico · Individual</span>
-                    <span class="projeto-tipo">Full stack</span>
-                </div>
+                <p class="projeto-meta"><span>Acadêmico · Individual</span><span>Full stack</span></p>
                 <h3>Vitrine Marketplace</h3>
                 <p>Marketplace com catálogo, carrinho, pedidos, pagamentos de teste e painel de vendas para pequenos lojistas.</p>
+                <div class="demo-passos">
+                    <p>Vídeo e imagem usam os dados de demonstração do próprio projeto (produtos do seed). No vídeo:</p>
+                    <ol role="list">
+                        <li>Filtra a categoria Livros</li>
+                        <li>Adiciona “Cadernos de uma Viagem” ao carrinho</li>
+                        <li>Abre o carrinho: total de R$ 39,90</li>
+                        <li>Para em “Entre para finalizar a compra”, antes do pagamento</li>
+                    </ol>
+                </div>
                 <dl class="projeto-detalhes">
                     <div>
                         <dt>O que foi construído</dt>
                         <dd>Checkout em transação atômica com reserva de estoque, Stripe Checkout em sandbox com webhook assinado e API REST para produtos, pedidos e avaliações.</dd>
                     </div>
-                    <div>
-                        <dt>Escopo da versão</dt>
-                        <dd>Pagamentos apenas em ambiente de teste da Stripe. Projeto da disciplina Construção de Backend (IESB).</dd>
-                    </div>
                 </dl>
+                <p class="projeto-escopo"><strong>Escopo da versão:</strong> Pagamentos apenas em ambiente de teste da Stripe. Projeto da disciplina Construção de Backend (IESB).</p>
                 <div class="projeto-techs">
                     <span>Python</span><span>Django</span><span>DRF</span><span>Stripe</span><span>Render</span>
                 </div>
@@ -196,13 +217,14 @@
 
         <article data-tilt class="projeto-card" id="projeto-biblioteca">
             <div class="projeto-imagem projeto-preview">
-                <img src="assets/projetos/biblioteca-django.jpg" alt="Catálogo do Sistema de Biblioteca com livros, disponibilidade e registro de empréstimo." width="1280" height="800" loading="lazy" decoding="async">
+                <picture>
+                    <source type="image/avif" srcset="assets/projetos/biblioteca-django-640.avif 640w, assets/projetos/biblioteca-django-1010.avif 1010w" sizes="(max-width: 850px) 100vw, 46vw">
+                    <source type="image/webp" srcset="assets/projetos/biblioteca-django-640.webp 640w, assets/projetos/biblioteca-django-1010.webp 1010w" sizes="(max-width: 850px) 100vw, 46vw">
+                    <img src="assets/projetos/biblioteca-django.jpg" alt="Catálogo do Sistema de Biblioteca com livros, disponibilidade e registro de empréstimo." width="1280" height="800" loading="lazy" decoding="async">
+                </picture>
             </div>
             <div class="projeto-conteudo">
-                <div class="projeto-topo">
-                    <span class="projeto-status">Acadêmico · Individual</span>
-                    <span class="projeto-tipo">Backend</span>
-                </div>
+                <p class="projeto-meta"><span>Acadêmico · Individual</span><span>Backend</span></p>
                 <h3>Sistema de Biblioteca</h3>
                 <p>Catálogo, cadastros, empréstimos, devoluções, controle de atrasos e ranking dos livros mais emprestados.</p>
                 <dl class="projeto-detalhes">
@@ -210,16 +232,13 @@
                         <dt>O que foi construído</dt>
                         <dd>Modelagem relacional e transações para manter o estoque de cópias consistente, com testes de regras, permissões e concorrência.</dd>
                     </div>
-                    <div>
-                        <dt>Escopo da versão</dt>
-                        <dd>Execução local com dados fictícios; empréstimos registrados pela equipe.</dd>
-                    </div>
                 </dl>
+                <p class="projeto-escopo"><strong>Escopo da versão:</strong> Execução local com dados fictícios; empréstimos registrados pela equipe.</p>
                 <div class="projeto-techs">
                     <span>Python</span><span>Django</span><span>SQLite</span><span>ORM</span>
                 </div>
                 <div class="projeto-botoes">
-                    <a href="https://github.com/fred-rose/iesb-biblioteca-django" target="_blank" rel="noopener noreferrer" class="btn-projeto principal" aria-label="Ver código do Sistema de Biblioteca">Ver código</a>
+                    <a href="https://github.com/fred-rose/iesb-biblioteca-django" target="_blank" rel="noopener noreferrer" class="btn-projeto secundario" aria-label="Ver código do Sistema de Biblioteca">Ver código</a>
                 </div>
             </div>
         </article>
@@ -235,10 +254,7 @@
 <em class="erro">401</em> → sem token, sem acesso</code></pre>
             </div>
             <div class="projeto-conteudo">
-                <div class="projeto-topo">
-                    <span class="projeto-status">Acadêmico · Individual</span>
-                    <span class="projeto-tipo">API REST</span>
-                </div>
+                <p class="projeto-meta"><span>Acadêmico · Individual</span><span>API REST</span></p>
                 <h3>API REST de Tarefas</h3>
                 <p>API com CRUD de tarefas, prioridades, prazos, filtros e autenticação por token.</p>
                 <dl class="projeto-detalhes">
@@ -246,29 +262,27 @@
                         <dt>O que foi construído</dt>
                         <dd>O servidor define o dono de cada tarefa e restringe consultas e alterações ao usuário autenticado. 8 testes automatizados aprovados.</dd>
                     </div>
-                    <div>
-                        <dt>Escopo da versão</dt>
-                        <dd>Execução local, sem cadastro público nem paginação.</dd>
-                    </div>
                 </dl>
+                <p class="projeto-escopo"><strong>Escopo da versão:</strong> Execução local, sem cadastro público nem paginação.</p>
                 <div class="projeto-techs">
                     <span>Python</span><span>Django REST Framework</span><span>SQLite</span>
                 </div>
                 <div class="projeto-botoes">
-                    <a href="https://github.com/fred-rose/Projeto-pratico-iesb-3" target="_blank" rel="noopener noreferrer" class="btn-projeto principal" aria-label="Ver código da API REST de Tarefas">Ver código</a>
+                    <a href="https://github.com/fred-rose/Projeto-pratico-iesb-3" target="_blank" rel="noopener noreferrer" class="btn-projeto secundario" aria-label="Ver código da API REST de Tarefas">Ver código</a>
                 </div>
             </div>
         </article>
 
         <article data-tilt class="projeto-card" id="projeto-docefluxo">
             <div class="projeto-imagem projeto-preview">
-                <img src="assets/projetos/docefluxo.jpg" alt="Tela do DoceFluxo com metas do dia e cartões de apontamento de embalagem por produto." width="1280" height="800" loading="lazy" decoding="async">
+                <picture>
+                    <source type="image/avif" srcset="assets/projetos/docefluxo-640.avif 640w, assets/projetos/docefluxo-1120.avif 1120w" sizes="(max-width: 850px) 100vw, 46vw">
+                    <source type="image/webp" srcset="assets/projetos/docefluxo-640.webp 640w, assets/projetos/docefluxo-1120.webp 1120w" sizes="(max-width: 850px) 100vw, 46vw">
+                    <img src="assets/projetos/docefluxo.jpg" alt="Tela do DoceFluxo com metas do dia e cartões de apontamento de embalagem por produto." width="1280" height="800" loading="lazy" decoding="async">
+                </picture>
             </div>
             <div class="projeto-conteudo">
-                <div class="projeto-topo">
-                    <span class="projeto-status">Protótipo · Individual</span>
-                    <span class="projeto-tipo">Front-end · Operação</span>
-                </div>
+                <p class="projeto-meta"><span>Protótipo · Individual</span><span>Front-end · Operação</span></p>
                 <h3>DoceFluxo</h3>
                 <p>Protótipo offline para planejar a produção e a embalagem de uma fábrica de doces que abastece quatro lojas.</p>
                 <dl class="projeto-detalhes">
@@ -276,16 +290,13 @@
                         <dt>O que foi construído</dt>
                         <dd>Metas por produto e dia, apontamentos rápidos e regras como “campo vazio não é zero” e bloqueio de embalagem acima da produção. Exportação CSV.</dd>
                     </div>
-                    <div>
-                        <dt>Escopo da versão</dt>
-                        <dd>Dados fictícios salvos no navegador; sem backend nem login.</dd>
-                    </div>
                 </dl>
+                <p class="projeto-escopo"><strong>Escopo da versão:</strong> Dados fictícios salvos no navegador; sem backend nem login.</p>
                 <div class="projeto-techs">
                     <span>JavaScript</span><span>HTML</span><span>CSS</span><span>localStorage</span>
                 </div>
                 <div class="projeto-botoes">
-                    <a href="https://github.com/fred-rose/projeto-loja-doces" target="_blank" rel="noopener noreferrer" class="btn-projeto principal" aria-label="Ver código do DoceFluxo">Ver código</a>
+                    <a href="https://github.com/fred-rose/projeto-loja-doces" target="_blank" rel="noopener noreferrer" class="btn-projeto secundario" aria-label="Ver código do DoceFluxo">Ver código</a>
                 </div>
             </div>
         </article>
@@ -395,49 +406,31 @@
     <div class="secao-cabecalho">
         <span class="subtitulo">Vamos conversar</span>
         <h2>Contato</h2>
-        <p>
-            Estou aberto a oportunidades de estágio e conexões na área de tecnologia.
-            Entre em contato pelos canais abaixo.
-        </p>
+        <p>Estou aberto a oportunidades de estágio e conexões na área de tecnologia. Moro em Brasília - DF.</p>
     </div>
 
-    <div class="contato-container">
-        <div class="contato-card">
-            <div class="contato-icone" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg></div>
-            <h3>E-mail</h3>
-            <p>pato.p.rose@gmail.com</p>
-            <button type="button" class="contato-link" data-copy-email hidden>
-                Copiar e-mail
-            </button>
-        </div>
-
-        <div class="contato-card">
-            <div class="contato-icone" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="m8 8-4 4 4 4"/><path d="m16 8 4 4-4 4"/><path d="m13.5 5-3 14"/></svg></div>
-            <h3>GitHub</h3>
-            <p>github.com/fred-rose</p>
-            <a href="https://github.com/fred-rose" target="_blank" rel="noopener noreferrer" class="contato-link">
-                Ver GitHub
-            </a>
-        </div>
-
-        <div class="contato-card">
-            <div class="contato-icone" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M20 11.5a8 8 0 0 1-11.6 7.1L4 20l1.4-4.2A8 8 0 1 1 20 11.5Z"/></svg></div>
-            <h3>WhatsApp</h3>
-            <p>Disponível para contato profissional</p>
-            <a href="https://wa.me/5561999647075" target="_blank" rel="noopener noreferrer" class="contato-link">
-                Chamar no WhatsApp
-            </a>
-        </div>
-
-        <div class="contato-card">
-            <div class="contato-icone" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7"/><path d="M3 12.5h18"/></svg></div>
-            <h3>LinkedIn</h3>
-            <p>Disponível para oportunidades profissionais</p>
-            <a href="https://www.linkedin.com/in/fred-rose-a3b5451b2/" target="_blank" rel="noopener noreferrer" class="contato-link">
-                Ver LinkedIn
-            </a>
-        </div>
-    </div>
+    <ul class="contato-container contato-lista">
+        <li class="contato-item">
+            <span class="contato-icone" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg></span>
+            <div class="contato-texto"><h3>E-mail</h3><p>pato.p.rose@gmail.com</p></div>
+            <button type="button" class="contato-link" data-copy-email hidden>Copiar e-mail</button>
+        </li>
+        <li class="contato-item">
+            <span class="contato-icone" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="m8 8-4 4 4 4"/><path d="m16 8 4 4-4 4"/><path d="m13.5 5-3 14"/></svg></span>
+            <div class="contato-texto"><h3>GitHub</h3><p>github.com/fred-rose</p></div>
+            <a href="https://github.com/fred-rose" target="_blank" rel="noopener noreferrer" class="contato-link">Ver GitHub</a>
+        </li>
+        <li class="contato-item">
+            <span class="contato-icone" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M20 11.5a8 8 0 0 1-11.6 7.1L4 20l1.4-4.2A8 8 0 1 1 20 11.5Z"/></svg></span>
+            <div class="contato-texto"><h3>WhatsApp</h3><p>Contato profissional</p></div>
+            <a href="https://wa.me/5561999647075" target="_blank" rel="noopener noreferrer" class="contato-link">Chamar no WhatsApp</a>
+        </li>
+        <li class="contato-item">
+            <span class="contato-icone" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7"/><path d="M3 12.5h18"/></svg></span>
+            <div class="contato-texto"><h3>LinkedIn</h3><p>Perfil profissional</p></div>
+            <a href="https://www.linkedin.com/in/fred-rose-a3b5451b2/" target="_blank" rel="noopener noreferrer" class="contato-link">Ver LinkedIn</a>
+        </li>
+    </ul>
 </section>
 
     </main>
@@ -451,12 +444,6 @@
                 Estudante de Análise e Desenvolvimento de Sistemas no IESB,
                 construindo aplicações web com React, TypeScript, Python e Django.
             </p>
-
-            <div class="footer-social">
-                <button type="button" data-copy-email aria-label="Copiar e-mail" hidden>E-mail</button>
-                <a href="https://github.com/fred-rose" target="_blank" rel="noopener noreferrer">GitHub</a>
-                <a href="https://wa.me/5561999647075" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-            </div>
         </div>
 
         <div class="footer-coluna">
@@ -479,15 +466,6 @@
                 Versão ATS (texto simples)
             </a>
             <a href="en/" hreflang="en" lang="en">English version</a>
-        </div>
-
-        <div class="footer-coluna">
-            <h3>Contato</h3>
-
-            <p>Brasília - DF</p>
-            <p>pato.p.rose@gmail.com</p>
-            <p>GitHub: @fred-rose</p>
-            <p><a href="https://www.linkedin.com/in/fred-rose-a3b5451b2/" target="_blank" rel="noopener noreferrer">LinkedIn</a></p>
         </div>
     </div>
 

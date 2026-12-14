@@ -236,4 +236,10 @@
             document.documentElement.classList.add("visual-fallback");
             document.querySelectorAll(".reveal-pending").forEach(element => element.classList.remove("reveal-pending"));
         });
+    // Player dos vídeos fica num módulo à parte para não pesar no carregamento inicial.
+    if (document.querySelector(".demo-toggle[data-video]")) {
+        import("./scripts/demo-video.js")
+            .then(({ initDemoVideos }) => { if (!runtime.disposed) initDemoVideos(runtime, isEnglish); })
+            .catch(() => { /* Sem o módulo, ficam a imagem e o link da demonstração. */ });
+    }
 })();
