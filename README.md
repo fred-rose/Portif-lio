@@ -21,6 +21,7 @@ O site apresenta os projetos que desenvolvi sozinho, as tecnologias que uso em c
 
 - HTML, CSS e JavaScript sem framework e sem etapa de build.
 - Camada visual opcional em Three.js/WebGL2 ao redor da foto. Ela só carrega no desktop, com movimento permitido e sem economia de dados. Sem ela, o site continua completo.
+- Bloco "Como funciona o checkout" do Vitrine: lista ordenada em HTML com os três passos conferidos no código (reserva de estoque em transação atômica, Stripe em sandbox, webhook assinado). Em telas grandes há um desenho em camadas em CSS 3D, decorativo, que entra uma única vez; no celular e com economia de dados fica só a lista, e com movimento reduzido ou animações pausadas o desenho aparece parado.
 - Respeita `prefers-reduced-motion`, tem botão para pausar animações, navegação por teclado e link para pular ao conteúdo.
 - Fontes e bibliotecas locais: a página não faz requisições externas.
 - Capturas dos projetos em AVIF e WebP, em dois tamanhos, com o JPG original como reserva.

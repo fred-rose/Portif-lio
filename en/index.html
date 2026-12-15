@@ -215,6 +215,45 @@
             </div>
         </article>
 
+        <div class="checkout-fluxo" id="checkout-vitrine">
+            <div class="checkout-texto">
+                <p class="checkout-projeto">Vitrine Marketplace</p>
+                <h3>How checkout works</h3>
+                <p class="checkout-intro">Three steps of the flow, checked against the code. Payments run only in Stripe's test environment.</p>
+                <ol class="checkout-passos" role="list">
+                    <li>
+                        <strong>Stock reservation</strong>
+                        <span>At checkout, one atomic transaction locks the products, checks stock, creates the order and subtracts the quantities. If any item is short, nothing is saved.</span>
+                    </li>
+                    <li>
+                        <strong>Sandbox payment</strong>
+                        <span>The buyer pays in Stripe Checkout in test mode. The app only accepts a test secret key, so no real money is charged.</span>
+                    </li>
+                    <li>
+                        <strong>Signed webhook</strong>
+                        <span>The order is only marked paid when Stripe's notification arrives with a valid signature and the amount matches the order. An invalid signature is rejected with a 400 error.</span>
+                    </li>
+                </ol>
+            </div>
+            <div class="checkout-camadas" aria-hidden="true">
+                <div class="camada camada-1">
+                    <b>1</b>
+                    <code>transaction.atomic()</code>
+                    <span>stock − quantity</span>
+                </div>
+                <div class="camada camada-2">
+                    <b>2</b>
+                    <code>sk_test_…</code>
+                    <span>Stripe test Checkout</span>
+                </div>
+                <div class="camada camada-3">
+                    <b>3</b>
+                    <code>Stripe-Signature</code>
+                    <span>order → paid</span>
+                </div>
+            </div>
+        </div>
+
         <article data-tilt class="projeto-card" id="projeto-biblioteca">
             <div class="projeto-imagem projeto-preview">
                 <picture>

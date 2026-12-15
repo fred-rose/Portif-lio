@@ -215,6 +215,45 @@
             </div>
         </article>
 
+        <div class="checkout-fluxo" id="checkout-vitrine">
+            <div class="checkout-texto">
+                <p class="checkout-projeto">Vitrine Marketplace</p>
+                <h3>Como funciona o checkout</h3>
+                <p class="checkout-intro">Três passos do fluxo, conferidos no código. Os pagamentos rodam só no ambiente de teste da Stripe.</p>
+                <ol class="checkout-passos" role="list">
+                    <li>
+                        <strong>Reserva de estoque</strong>
+                        <span>Ao finalizar a compra, uma transação atômica trava os produtos, confere o estoque, cria o pedido e desconta as quantidades. Se faltar algum item, nada é gravado.</span>
+                    </li>
+                    <li>
+                        <strong>Pagamento em sandbox</strong>
+                        <span>O comprador paga no Stripe Checkout em modo de teste. A aplicação só aceita chave secreta de teste, então não há cobrança real.</span>
+                    </li>
+                    <li>
+                        <strong>Webhook assinado</strong>
+                        <span>O pedido só vira “pago” quando o aviso da Stripe chega com assinatura válida e o valor confere com o do pedido. Assinatura inválida é recusada com erro 400.</span>
+                    </li>
+                </ol>
+            </div>
+            <div class="checkout-camadas" aria-hidden="true">
+                <div class="camada camada-1">
+                    <b>1</b>
+                    <code>transaction.atomic()</code>
+                    <span>estoque − quantidade</span>
+                </div>
+                <div class="camada camada-2">
+                    <b>2</b>
+                    <code>sk_test_…</code>
+                    <span>Stripe Checkout de teste</span>
+                </div>
+                <div class="camada camada-3">
+                    <b>3</b>
+                    <code>Stripe-Signature</code>
+                    <span>pedido → pago</span>
+                </div>
+            </div>
+        </div>
+
         <article data-tilt class="projeto-card" id="projeto-biblioteca">
             <div class="projeto-imagem projeto-preview">
                 <picture>

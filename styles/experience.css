@@ -604,15 +604,74 @@ button.motion-toggle:hover { color: var(--texto-principal); background: none; te
 /* Desempenho: as seções abaixo da primeira tela só têm o layout calculado quando chegam perto da tela.
    As alturas estimadas evitam saltos na rolagem; "auto" guarda a altura real depois da primeira vez. */
 #projetos, #sobre, #tecnologias, #contato, footer.footer { content-visibility: auto; }
-#projetos { contain-intrinsic-block-size: auto 3300px; }
+#projetos { contain-intrinsic-block-size: auto 3850px; }
 #sobre { contain-intrinsic-block-size: auto 700px; }
 #tecnologias { contain-intrinsic-block-size: auto 1100px; }
 #contato { contain-intrinsic-block-size: auto 600px; }
 footer.footer { contain-intrinsic-block-size: auto 410px; }
 @media (max-width: 850px) {
-    #projetos { contain-intrinsic-block-size: auto 5500px; }
+    #projetos { contain-intrinsic-block-size: auto 6350px; }
     #sobre { contain-intrinsic-block-size: auto 1200px; }
     #tecnologias { contain-intrinsic-block-size: auto 1750px; }
     #contato { contain-intrinsic-block-size: auto 830px; }
     footer.footer { contain-intrinsic-block-size: auto 610px; }
 }
+
+/* Fase 3: "Como funciona o checkout". A lista é o conteúdo; as camadas em CSS 3D são um acréscimo
+   que só aparece em telas grandes. Sem JavaScript, ficam no estado final, paradas. */
+.projetos-grid { grid-auto-flow: row dense; } /* o bloco ocupa a linha abaixo, e a Biblioteca segue ao lado do Vitrine */
+.checkout-fluxo {
+    grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; align-items: center;
+    padding: 30px; border-radius: 28px; border: 1px solid var(--borda); background: rgba(10, 16, 32, .78);
+}
+.checkout-projeto { margin: 0 0 6px; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--azul); }
+.checkout-fluxo h3 { margin: 0 0 8px; font-size: 22px; color: var(--texto-principal); }
+.checkout-intro { margin: 0 0 22px; font-size: 14px; line-height: 1.6; color: var(--texto-suave); max-width: 60ch; }
+.checkout-passos { list-style: none; margin: 0; padding: 0; counter-reset: etapa; display: grid; gap: 18px; }
+.checkout-passos li {
+    counter-increment: etapa; display: grid; grid-template-columns: 30px 1fr; column-gap: 14px; row-gap: 4px;
+    padding: 0; border: 0; border-radius: 0; background: none; font-size: inherit; font-weight: 400;
+}
+.checkout-passos li:hover { transform: none; color: inherit; }
+.checkout-passos li::before {
+    content: counter(etapa); content: counter(etapa) / ""; grid-row: span 2;
+    display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%;
+    border: 1px solid rgba(56, 189, 248, .45); color: var(--azul); font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums;
+}
+.checkout-passos strong { align-self: center; font-size: 15.5px; color: var(--texto-principal); }
+.checkout-passos span { font-size: 14px; line-height: 1.65; color: var(--texto-secundario); max-width: 62ch; }
+.checkout-camadas { display: none; }
+@media (min-width: 768px) and (min-height: 600px) {
+    .checkout-camadas:not(.sem-camadas) {
+        display: block; position: relative; height: 372px; width: 100%; max-width: 440px; justify-self: center;
+        perspective: 1100px; transform-style: preserve-3d;
+    }
+}
+@media (min-width: 981px) and (min-height: 600px) {
+    .checkout-fluxo { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 40px; padding: 36px 40px; }
+}
+.camada {
+    position: absolute; width: 68%; min-height: 128px; padding: 18px 20px; border-radius: 18px;
+    display: grid; grid-template-columns: auto 1fr; gap: 8px 12px; align-content: start; align-items: center;
+    background: linear-gradient(145deg, #15233b, #0a1122);
+    border: 1px solid rgba(56, 189, 248, .38);
+    box-shadow: 10px 10px 0 rgba(56, 189, 248, .09), 0 22px 40px rgba(0, 0, 0, .45);
+}
+.camada-1 { left: 2%; top: 4px; transform: rotateX(9deg) rotateY(-19deg) translateZ(-60px); }
+.camada-2 { left: 15%; top: 116px; transform: rotateX(9deg) rotateY(-19deg) translateZ(0); }
+.camada-3 { left: 28%; top: 228px; transform: rotateX(9deg) rotateY(-19deg) translateZ(60px); }
+.camada b {
+    display: grid; place-items: center; width: 26px; height: 26px; border-radius: 8px;
+    background: rgba(56, 189, 248, .16); color: var(--azul); font-size: 13px;
+}
+.camada code { font: 600 14px/1.4 ui-monospace, "Cascadia Code", Consolas, monospace; color: var(--texto-principal); overflow-wrap: anywhere; }
+.camada span { grid-column: 1 / -1; font-size: 13px; color: var(--texto-secundario); }
+.camada-3 span { color: var(--aprovado); font-weight: 600; }
+/* Entrada única, na ordem dos passos: "espera" antes de chegar à tela, "entra" uma vez. */
+.camadas-espera .camada { opacity: 0; }
+.camadas-entra .camada { animation: camada-entra .65s cubic-bezier(.2, .7, .2, 1) both; }
+.camadas-entra .camada-2 { animation-delay: .4s; }
+.camadas-entra .camada-3 { animation-delay: .8s; }
+@keyframes camada-entra { from { opacity: 0; translate: 0 -34px 90px; } to { opacity: 1; translate: 0 0 0; } }
+.motion-off .camada { opacity: 1; animation: none; }
+@media print { .checkout-camadas .camada { opacity: 1; animation: none; } }

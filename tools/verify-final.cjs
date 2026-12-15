@@ -98,6 +98,7 @@ module.exports = async function verifyFinal(browser, url, watch) {
         await saveData.waitForTimeout(700);
         assert.equal(await saveData.locator('video').count(), 0, 'Save-Data keeps the demo video as a still image');
         assert.equal(await saveData.evaluate(() => performance.getEntriesByType('resource').some(e => /\.(mp4|webm)$/.test(e.name))), false, 'Save-Data skips the video download');
+        assert.equal(await saveData.locator('.checkout-camadas').isVisible(), false, 'Save-Data keeps only the checkout list');
         await saveData.evaluate(() => window.scrollTo(0, 0)); await saveData.waitForTimeout(300);
         await saveData.evaluate(() => { navigator.connection.saveData = false; navigator.connection.dispatchEvent(new Event('change')); });
         await saveData.waitForSelector('#hero-scene[data-scene="ready"] canvas');

@@ -228,6 +228,50 @@ async function instrument(page) {
         assert.equal(await landscape.locator('video').count(), 0, 'Landscape phone does not autoplay the video');
         console.log('Touch mobile: no WebGL download; tablet: economy DPR 1; touch tablet autoplays video, landscape phone does not. PASS');
 
+        // Diagrama do checkout: a lista é o conteúdo; as camadas entram uma única vez e só em tela grande.
+        const flow = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+        watch(flow);
+        await flow.goto(url);
+        const stage = flow.locator('.checkout-camadas');
+        const bringIntoView = () => stage.evaluate(element => element.scrollIntoView({ behavior: 'instant', block: 'center' }));
+        await flow.waitForFunction(() => document.querySelector('.checkout-camadas').classList.contains('camadas-espera'));
+        assert.equal(await flow.locator('.checkout-passos li').count(), 3, 'Checkout steps are an HTML list');
+        assert.equal(await stage.getAttribute('aria-hidden'), 'true', 'Layer drawing is decorative');
+        await flow.emulateMedia({ media: 'print' });
+        assert.deepEqual(await flow.locator('.camada').evaluateAll(items => items.map(item => getComputedStyle(item).opacity)), ['1', '1', '1'], 'Printing before seeing the diagram still shows the layers');
+        await flow.emulateMedia({ media: null });
+        await bringIntoView();
+        await flow.waitForFunction(() => document.querySelector('.checkout-camadas').classList.contains('camadas-entra'));
+        await flow.waitForFunction(() => document.querySelector('.checkout-camadas').className === 'checkout-camadas', null, { timeout: 5000 });
+        await flow.evaluate(() => window.scrollTo(0, 0));
+        await flow.waitForTimeout(300);
+        await bringIntoView();
+        await flow.waitForTimeout(400);
+        assert.equal(await stage.getAttribute('class'), 'checkout-camadas', 'Layers animate only once');
+        assert.deepEqual(await flow.locator('.camada').evaluateAll(items => items.map(item => getComputedStyle(item).opacity)), ['1', '1', '1']);
+        await flow.reload();
+        await flow.locator('#motion-toggle').evaluate(button => button.click());
+        await bringIntoView();
+        await flow.waitForTimeout(300);
+        assert.equal(await stage.getAttribute('class'), 'checkout-camadas', 'Paused animations show the final state');
+        assert.deepEqual(await flow.locator('.camada').evaluateAll(items => items.map(item => getComputedStyle(item).opacity)), ['1', '1', '1']);
+        await flow.locator('#motion-toggle').evaluate(button => button.click());
+        assert.equal(await stage.getAttribute('class'), 'checkout-camadas', 'Resuming does not replay a diagram already seen');
+        await flow.emulateMedia({ reducedMotion: 'reduce' });
+        await flow.reload();
+        await bringIntoView();
+        await flow.waitForTimeout(300);
+        assert.equal(await stage.getAttribute('class'), 'checkout-camadas', 'Reduced motion shows the final state');
+        for (const width of [320, 390]) {
+            const small = await browser.newPage({ viewport: { width, height: 844 }, isMobile: true, hasTouch: true });
+            watch(small);
+            await small.goto(url);
+            await small.locator('#checkout-vitrine').evaluate(element => element.scrollIntoView({ behavior: 'instant', block: 'start' }));
+            assert.equal(await small.locator('.checkout-camadas').isVisible(), false, 'Phones keep only the vertical list');
+            assert.equal(await small.locator('.checkout-passos li').last().isVisible(), true);
+        }
+        console.log('Checkout diagram: HTML list / one-shot layers / pause / reduced motion / phones: PASS');
+
         const noJs = await browser.newPage({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
         watch(noJs); await noJs.goto(url);
         assert.equal(await noJs.locator('#menu a[href="#projetos"]').isVisible(), true);

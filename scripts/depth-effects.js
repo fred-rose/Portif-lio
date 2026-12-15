@@ -38,6 +38,33 @@ function initScrollAnimations(runtime) {
     });
 }
 
+// Camadas do checkout: entram uma única vez quando metade do desenho aparece; depois disso, ficam paradas.
+function initCheckoutLayers(runtime) {
+    const stage = document.querySelector(".checkout-camadas");
+    if (!stage || typeof IntersectionObserver !== "function") return;
+    const large = matchMedia("(min-width: 768px) and (min-height: 600px)");
+    const saveData = () => Boolean(navigator.connection?.saveData);
+    let seen = false;
+    const finish = () => stage.classList.remove("camadas-espera", "camadas-entra");
+    const observer = new IntersectionObserver(([entry]) => {
+        if (entry.intersectionRatio < .5) return;
+        seen = true; observer.disconnect();
+        if (stage.classList.contains("camadas-espera") && runtime.state.motion && large.matches && !saveData()) {
+            stage.classList.replace("camadas-espera", "camadas-entra");
+        } else finish();
+    }, { threshold: .5 });
+    const apply = state => {
+        stage.classList.toggle("sem-camadas", saveData());
+        if (!state.motion || saveData()) finish();
+        else if (!seen) stage.classList.add("camadas-espera");
+    };
+    const unsubscribe = runtime.onPolicy(apply);
+    runtime.listen(navigator.connection, "change", () => apply(runtime.state));
+    runtime.listen(stage, "animationend", event => { if (event.target.classList.contains("camada-3")) finish(); });
+    observer.observe(stage);
+    runtime.add({ dispose() { observer.disconnect(); unsubscribe(); finish(); } });
+}
+
 function initParallax(runtime) {
     const hero = document.getElementById("inicio");
     const layers = [...(hero?.querySelectorAll("[data-depth]") || [])].map(element => ({
@@ -186,6 +213,7 @@ function initThreeScene(runtime) {
 
 export function initExperience(runtime) {
     initScrollAnimations(runtime);
+    initCheckoutLayers(runtime);
     initParallax(runtime);
     initProjectTilt(runtime);
     initThreeScene(runtime);
